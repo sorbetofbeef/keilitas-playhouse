@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package users;
+
+option go_package = "shared/proto/users;users";
+
+service UserService {
+  rpc FetchAllUsers(AllRequest) returns (UsersResponse);
+  rpc UpdateUser(UpdateRequest) returns (UpdateUserResponse);
+  rpc FetchUserByID(IDRequest) returns (UserResponse);
+  rpc FetchUserByEmail(EmailRequest) returns (UserResponse);
+}
+
+enum ImageAnchor {
+  CENTER = 0;
+  TOP = 1;
+  TOP_RIGHT = 2;
+  RIGHT = 3;
+  BOTTOM_RIGHT = 4;
+  BOTTOM = 5;
+  BOTTOM_LEFT = 6;
+  LEFT = 7;
+  TOP_LEFT = 8;
+}
+
+message Res {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+message Config {
+  string alt = 1;
+  string path = 2;
+  Res res = 3;
+}
+
+message AvatarConfig {
+  string filename = 1;
+  bool is_portrait = 2; 
+  map<string, Config> config = 3;
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  string about_me = 4;
+  AvatarConfig avatar_config = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message AvatarOpts {
+  bool is_portrait = 1;
+  string filename = 2;
+}
+
+message UpdateRequest {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  string about_me = 4;
+  AvatarOpts avatar_opts = 5;
+}
+
+message AllRequest {
+}
+
+message IDRequest {
+  string id = 1;
+}
+
+message EmailRequest {
+  string email = 1;
+}
+
+message UsersResponse {
+  repeated User users = 1;
+}
+
+message UserResponse {
+  User user = 1;
+}
+
+message UpdateUserResponse {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  AvatarUpdate avatar = 4;
+}
+
+message AvatarUpdate {
+  string owner_id = 1;
+  string filename = 2;
+  bool is_portrait = 3;
+  string upload_url = 4;
+}

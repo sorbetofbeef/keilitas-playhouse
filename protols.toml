@@ -1,0 +1,5 @@
+[config]
+include_paths = ["proto"]
+
+[config.path]
+protoc = "protoc"

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "0",
+    "title": "I Love Her",
+    "description": "I love this girl!",
+    "owner_id": "3",
+    "config": {
+      "alt": "picture of my wife",
+      "lg": {
+        "path": "/users/3/content/images/lg/20260103T045947_3.jpg",
+        "width": 600
+      },
+      "md": {
+        "path": "/users/3/content/images/md/20260103T045947_3.jpg",
+        "width": 400
+      },
+      "sm": {
+        "path": "/users/3/content/images/sm/20260103T045947_3.jpg",
+        "width": 200
+      },
+      "thumbnail": {
+        "path": "/users/3/content/images/thumbnail/20260103T045947_3.jpg",
+        "width": 100
+      }
+    }
+  },
+  {
+    "id": "1",
+    "title": "She Is Awe",
+    "description": "My wife the lovely Keila.",
+    "owner_id": "3",
+    "config": {
+      "alt": "picture of my wife",
+      "lg": {
+        "path": "/users/1/profile/avatar/lg/20260121T221000_1.jpg",
+        "width": 600
+      },
+      "md": {
+        "path": "/users/1/profile/avatar/md/20260121T221000_1.jpg",
+        "width": 400
+      },
+      "sm": {
+        "path": "/users/1/profile/avatar/sm/20260121T221000_1.jpg",
+        "width": 200
+      },
+      "thumbnail": {
+        "path": "/users/1/profile/avatar/thumbnail/20260121T221000_1.jpg",
+        "width": 100
+      }
+    }
+  },
+  {
+    "id": "2",
+    "title": "My Baby",
+    "description": "The most amazing woman",
+    "owner_id": "3",
+    "config": {
+      "alt": "picture of my wife",
+      "lg": {
+        "path": "/users/1/profile/avatar/lg/20260128T025501_1.jpg",
+        "width": 600
+      },
+      "md": {
+        "path": "/users/1/profile/avatar/md/20260128T025501_1.jpg",
+        "width": 400
+      },
+      "sm": {
+        "path": "/users/1/profile/avatar/sm/20260128T025501_1.jpg",
+        "width": 200
+      },
+      "thumbnail": {
+        "path": "/users/1/profile/avatar/thumbnail/20260128T025501_1.jpg",
+        "width": 100
+      }
+    }
+  }
+]

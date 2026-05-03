@@ -1,0 +1,20 @@
+
+new_tab IDE > GO > REACT > DOCKER > KUBERNETES
+layout fat
+enabled_layouts fat
+set_layout_state {"main_bias": [0.80, 0.20], "biased_map": {}, "opts": {"full_size": 1, "bias": 50, "mirrored": "n"}, "class": "Fat", "all_windows": {"active_group_idx": 0, "active_group_history": [1, 2], "window_groups": [{"id": 1, "window_ids": [1]}, {"id": 2, "window_ids": [2]}]}}
+cd /home/me/projects/keilitas-playhouse
+launch 'kitty-unserialize-data={"id": 1, "cmd_at_shell_startup": "nvim ."}'
+launch 'kitty-unserialize-data={"id": 2}'
+
+new_tab MONITORING > GIT
+layout fat
+enabled_layouts fat
+set_layout_state {"main_bias": [0.65, 0.35], "biased_map": {}, "opts": {"full_size": 1, "bias": 50, "mirrored": "n"}, "class": "Fat", "all_windows": {"active_group_idx": 2, "active_group_history": [3, 5, 4], "window_groups": [{"id": 3, "window_ids": [4]}, {"id": 4, "window_ids": [5]}, {"id": 6, "window_ids": [8]}]}}
+cd /home/me/projects/keilitas-playhouse
+
+launch 'kitty-unserialize-data={"id": 4, "cmd_at_shell_startup": "htop"}'
+launch 'kitty-unserialize-data={"id": 5, "cmd_at_shell_startup": "setup-for-ide"}'
+launch 'kitty-unserialize-data={"id": 8, "cmd_at_shell_startup": "gitui"}'
+
+focus_tab 0

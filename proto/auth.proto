@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package auth;
+
+option go_package = "shared/proto/auth;auth";
+
+service AuthService {
+  rpc RegisterUser(RegisterRequest) returns (TokenResponse);
+  rpc LoginUser(LoginRequest) returns (TokenResponse);
+  rpc VerifyAccessToken(VerifyRequest) returns (ClaimsResponse);
+  rpc RenewAccessToken(RenewRequest) returns (TokenResponse);
+}
+
+message UserClaims {
+  string user_id = 1;
+  string username = 2;
+  string user_email = 3;
+  string role = 4;
+  string jit = 5;
+  string sub = 6;
+  google.protobuf.Timestamp iat = 7;
+  google.protobuf.Timestamp exp = 8;
+  string aud = 9;
+  string iss = 10;
+}
+
+message Token {
+  string token = 1;
+  UserClaims claims = 2;
+}
+
+message TokenPair {
+  Token access_token = 1;
+  Token refresh_token = 2;
+}
+
+message RegisterRequest {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  string password = 4;
+  string role = 5;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message VerifyRequest {
+  string access_token = 1;
+}
+
+message RenewRequest {
+  string refresh_token = 1;
+}
+
+message ClaimsResponse {
+  UserClaims access_claims = 1;
+}
+
+message TokenResponse {
+  TokenPair token_pair = 1;
+}

@@ -1,0 +1,225 @@
+# Exclude directories
+.git/
+node_modules/
+dist/
+*.log
+client/.next/
+client/node_modules/
+
+# Exclude editor and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Include shared code
+!shared/
+
+proto/
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# dependencies
+/node_modules
+/.vite
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+# /build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+client/node_modules
+client/.DS_Store
+client/dist
+client/dist-ssr
+client/*.local
+client/.env
+client/.nitro
+client/.tanstack
+client/.wrangler
+client/.output
+client/.vinxi
+client/__unconfig*
+client/todos.json
+# -----------------------------------------
+# Dependencies (installed fresh in Docker)
+# -----------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+# -----------------------------------------
+# Build Outputs (regenerated during build)
+# -----------------------------------------
+client/.output/
+client/.nitro/
+client/.vinxi/
+client/dist/
+client/build/
+client/out/
+# -----------------------------------------
+# Vite & Bundler Cache
+# -----------------------------------------
+client/.vite/
+client/.vitepress/
+client/*.tsbuildinfo
+client/.turbo/
+client/.parcel-cache/
+# -----------------------------------------
+# Test & Coverage Files
+# -----------------------------------------
+client/coverage/
+client/__tests__/
+client/*.test.ts
+client/*.test.tsx
+client/*.spec.ts
+client/*.spec.tsx
+client/vitest.config.*
+client/jest.config.*
+client/cypress/
+client/playwright/
+client/playwright-report/
+client/test-results/
+# -----------------------------------------
+# Development & Debug Files
+# -----------------------------------------
+client/*.log
+client/*.local
+client/npm-debug.log*
+client/yarn-debug.log*
+client/yarn-error.log*
+client/pnpm-debug.log*
+client/.eslintcache
+# -----------------------------------------
+# Environment & Secrets (SECURITY)
+# -----------------------------------------
+client/.env
+client/.env.*
+client/!.env.example
+client/*.pem
+client/*.key
+client/*.crt
+client/secrets/
+client/.secrets/
+# -----------------------------------------
+# IDE & Editor Files
+# -----------------------------------------
+client/.idea/
+client/.vscode/
+client/*.swp
+client/*.swo
+client/*~
+client/*.sublime-*
+# -----------------------------------------
+# OS Generated Files
+# -----------------------------------------
+client/.DS_Store
+client/.DS_Store?
+client/._*
+client/Thumbs.db
+client/ehthumbs.db
+client/Desktop.ini
+# -----------------------------------------
+# Version Control
+# -----------------------------------------
+.git/
+.gitignore
+.gitattributes
+.github/
+.gitlab/
+.hg/
+.svn/
+# -----------------------------------------
+# Docker Files (not needed in build context)
+# -----------------------------------------
+**/Dockerfile*
+**/*.Dockerfile*
+**/docker-compose*.yml
+**/compose*.yml
+**/.dockerignore
+# -----------------------------------------
+# Task Runners & Build Scripts
+# -----------------------------------------
+Makefile
+Taskfile.yml
+Taskfile.yaml
+Justfile
+# -----------------------------------------
+# Documentation (not needed in production)
+# -----------------------------------------
+client/README.md
+client/README*
+client/CHANGELOG*
+client/CONTRIBUTING*
+client/LICENSE*
+client/docs/
+client/*.md
+# -----------------------------------------
+# AI & Development Tools
+# -----------------------------------------
+client/*.ai
+client/*.aider*
+client/*.chatgpt*
+client/.cursor/
+client/.copilot/
+client/__pycache__/
+client/openai/
+client/kiro/
+client/anthropic/
+client/ai_outputs/
+client/ai_cache/
+client/.claude/
+# -----------------------------------------
+# Misc Development Files
+# -----------------------------------------
+client/*.map
+client/*.d.ts.map
+client/.editorconfig
+client/.prettierrc*
+client/.eslintrc*
+client/eslint.config.*
+client/prettier.config.*
+client/tsconfig.*.json
+client/!tsconfig.json
