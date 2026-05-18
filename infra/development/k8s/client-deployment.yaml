@@ -17,13 +17,6 @@ spec:
         image: sorbetofbeef/keilitas-playhouse-client:latest
         ports:
         - containerPort: 3000
-        resources:
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
-          requests:
-            cpu: "250m"
-            memory: "256Mi"
         env:
           - name: DATABASE
             valueFrom:
@@ -35,6 +28,17 @@ spec:
               secretKeyRef:
                 name: postgres-secrets
                 key: uri
+          - name: SESSION_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: session
+                key: secret
+          - name: VITE_API_URL
+            value: "http://localhost:3000"
+          # - name: API_URL
+          #   value: "http://localhost:3000"
+          - name: NODE_ENV
+            value: "production"
           - name: DEBUG
             value: "true"
           - name: LOG_LEVEL

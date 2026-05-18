@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package videos;
+
+option go_package = "shared/proto/videos;videos";
+
+service VideoService {
+  rpc CreateVideo(CreateVideoRequest) returns (CreateVideoResponse);
+  rpc UpdateVideo(UpdateVideoRequest) returns (UpdateVideoResponse);
+  rpc DeleteVideo(DeleteVideoRequest) returns (DeleteVideoResponse);
+  rpc FetchAllVideos(AllVideosRequest) returns (VideosResponse);
+  rpc FetchVideoByID(IDRequest) returns (VideoResponse);
+  rpc FetchManyByOwnerID(OwnerIDRequest) returns (VideosResponse);
+}
+
+message Res {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+message Varient {
+  string alt = 1;
+  string path = 2;
+  Res res = 3;
+}
+
+message Details {
+  string filename = 1;
+  bool is_portrait = 2;
+  map<string, Varient> varients = 3;
+}
+
+message VideoOpts {
+  string filename = 1;
+  bool is_portrait = 2;
+}
+
+message Video {
+  string id = 1;
+  string owner_id = 2;
+  string title = 3;
+  string description = 4;
+  Details video_details = 5;
+  repeated Details previews = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message AllVideosRequest {
+}
+
+message IDRequest {
+  string id = 1;
+}
+
+message OwnerIDRequest {
+  string owner_id = 1;
+}
+
+message CreateVideoRequest {
+  string owner_id = 1;
+  string title = 2;
+  string description = 3;
+  VideoOpts video_opts = 4;
+}
+
+message UpdateVideoRequest {
+  string id = 1;
+  string owner_id = 2;
+  string title = 3;
+  string filename = 4;
+  string description = 5;
+}
+
+message DeleteVideoRequest {
+  string id = 1;
+  string owner_id = 2;
+}
+
+message VideoResponse {
+  Video video = 1;
+}
+
+message VideosResponse {
+  repeated Video videos = 1;
+}
+
+message CreateVideoResponse {
+  string id = 1;
+  string owner_id = 2;
+  string filename = 3;
+  string upload_url = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message UpdateVideoResponse {
+  Video video = 1;
+}
+
+message DeleteVideoResponse {
+  string id = 1;
+  string owner_id = 2;
+  string filename = 3;
+}

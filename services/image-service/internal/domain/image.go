@@ -5,15 +5,16 @@ import (
 	"context"
 
 	pbi "github.com/sorbetofbeef/keilitas-playhouse/shared/proto/images"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/types"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 type CreateImageRequest struct {
-	OwnerID     string       `json:"owner_id" bson:"owner_id,omitempty"`
-	Title       string       `json:"title" bson:"title,omitempty"`
-	Description string       `json:"description" bson:"description,omitempty"`
-	ImageConfig *ImageConfig `json:"image_config" bson:"image_config"`
+	OwnerID     string         `json:"owner_id" bson:"owner_id,omitempty"`
+	Title       string         `json:"title" bson:"title,omitempty"`
+	Description string         `json:"description" bson:"description,omitempty"`
+	Details     *types.Details `json:"details" bson:"details"`
 }
 
 type CreateImageResponse struct {
@@ -25,13 +26,13 @@ type CreateImageResponse struct {
 }
 
 type ImageModel struct {
-	ID          bson.ObjectID `json:"id" bson:"_id,omitempty"`
-	OwnerID     string        `json:"owner_id,omitempty" bson:"owner_id"`
-	Title       string        `json:"title,omitempty" bson:"title"`
-	Description string        `json:"description,omitempty" bson:"description"`
-	ImageConfig *ImageConfig  `json:"image_config,omitempty" bson:"image_config"`
-	CreatedAt   bson.DateTime `json:"created_at,omitempty" bson:"created_at"`
-	UpdatedAt   bson.DateTime `json:"updated_at,omitempty" bson:"updated_at"`
+	ID          bson.ObjectID  `json:"id" bson:"_id,omitempty"`
+	OwnerID     string         `json:"owner_id,omitempty" bson:"owner_id"`
+	Title       string         `json:"title,omitempty" bson:"title"`
+	Description string         `json:"description,omitempty" bson:"description"`
+	Details     *types.Details `json:"details,omitempty" bson:"details"`
+	CreatedAt   bson.DateTime  `json:"created_at,omitempty" bson:"created_at"`
+	UpdatedAt   bson.DateTime  `json:"updated_at,omitempty" bson:"updated_at"`
 }
 
 func (m *ImageModel) ToProto() *pbi.Image {
@@ -40,16 +41,16 @@ func (m *ImageModel) ToProto() *pbi.Image {
 		Title:       m.Title,
 		OwnerId:     m.OwnerID,
 		Description: m.Description,
-		ImageConfig: &pbi.ImageConfig{
-			Filename:   m.ImageConfig.Filename,
-			IsPortrait: m.ImageConfig.IsPortrait,
-			Config:     make(map[string]*pbi.Config, len(m.ImageConfig.Config)),
+		Details: &pbi.Details{
+			Filename:   m.Details.Filename,
+			IsPortrait: m.Details.IsPortrait,
+			Varients:   make(map[string]*pbi.Varient, len(m.Details.Varients)),
 		},
 		CreatedAt: timestamppb.New(m.CreatedAt.Time()),
 		UpdatedAt: timestamppb.New(m.UpdatedAt.Time()),
 	}
-	for size, config := range m.ImageConfig.Config {
-		pbImage.ImageConfig.Config[size] = &pbi.Config{
+	for size, config := range m.Details.Varients {
+		pbImage.Details.Varients[size] = &pbi.Varient{
 			Alt:  config.Alt,
 			Path: config.Path,
 			Res:  &pbi.Res{X: config.Res[0], Y: config.Res[1]},

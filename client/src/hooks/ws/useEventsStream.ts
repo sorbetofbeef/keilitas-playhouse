@@ -1,13 +1,12 @@
-import { type QueryClient, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useEffectEvent, useRef, useState } from "react"
+import type { QueryClient } from "@tanstack/react-query"
 import type { ToastLevel } from "@/core/components/notifications/Toast/Toast.types"
-import { WEBSOCKET_URL } from "@/types/constants"
+import type { ServerWsMessage } from "@/types/contracts"
 import {
   BackendEndpoints,
+  ServerEvents,
   isValidUserEvent,
   isValidWsMessage,
-  ServerEvents,
-  type ServerWsMessage,
 } from "@/types/contracts"
 
 interface useEventsStreamProps {
@@ -37,13 +36,13 @@ export const useEventsStream = ({
 
     function connect() {
       ws = new WebSocket(
-        `${WEBSOCKET_URL}${BackendEndpoints.WS_EVENTS}?userID=${userID}&type=events`,
+        `ws://localhost:8081/ws/v1${BackendEndpoints.WS_EVENTS}?userID=${userID}&type=events`,
       )
 
       ws.onopen = () => {}
 
       ws.onmessage = (event) => {
-        const message = JSON.parse(event.data) as ServerWsMessage
+        const message = JSON.parse(event.data) as ServerWsMessage | undefined
 
         if (!message || !isValidWsMessage(message)) {
           setError(
@@ -58,18 +57,18 @@ export const useEventsStream = ({
         if (isValidUserEvent(message.type)) {
           setEventStatus(message.type)
           if (
-            message.type === ServerEvents.ImageEventUpdated ||
-            message.type === ServerEvents.ImageEventCreated
+            message.type === ServerEvents.ImageEventUpdated
+            || message.type === ServerEvents.ImageEventCreated
           ) {
             console.log("ImageEventUpdated: ", message.type)
             ctx
-              .invalidateQueries({ queryKey: ["user_images"] })
+              .invalidateQueries({ queryKey: ["public", "private", "images"] })
               .then()
               .catch((err) => console.error(err))
           }
           if (message.type === ServerEvents.UserEventUpdated) {
             ctx
-              .invalidateQueries({ queryKey: ["users"] })
+              .invalidateQueries({ queryKey: ["public", "private", "users"] })
               .then()
               .catch((err) => console.error(err))
           }
@@ -98,6 +97,7 @@ export const useEventsStream = ({
       }
       wsRef.current = ws
     }
+
     connect()
 
     return () => {
@@ -107,7 +107,6 @@ export const useEventsStream = ({
         shouldReconnect = false
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ctx, userID])
 
   const resetEventStatus = () => {

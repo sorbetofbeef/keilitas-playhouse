@@ -1,4 +1,4 @@
-import type { RequestConfig } from '@/lib/fetch/fetchAPI'
+import type { RequestConfig } from '@/lib/fetch/api.server'
 
 export function parseConfigFromRequest(
   r: Request,

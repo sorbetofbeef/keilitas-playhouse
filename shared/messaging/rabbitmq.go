@@ -157,10 +157,12 @@ func (r *RabbitMQ) setupExchangesAndQueues(exchange string) error {
 		CreateUserRequestQueue:             CreateUserCommand,
 		CreateAvatarRequestQueue:           CreateUserCommand,
 		UpdateUserRequestQueue:             UpdateUserCommand,
-		ProcessImageRequestQueue:           ProcessorCommands,
+		ProcessImageRequestQueue:           ImageProcessorCommands,
+		ProcessVideoRequestQueue:           VideoProcessorCommands,
 		NotifyUsersEventResponseQueue:      NotifyEvents,
 		NotifyImagesUpdateImageConfigQueue: ImageConfigCommand,
 		NotifyUsersUpdateAvatarConfigQueue: UserAvatarConfigCommand,
+		NotifyVideosUpdateVideoConfigQueue: VideoConfigCommand,
 	}
 
 	for queue, event := range userExchangeEventMap {

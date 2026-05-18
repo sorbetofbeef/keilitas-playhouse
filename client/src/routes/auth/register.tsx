@@ -57,7 +57,7 @@ function RegisterRouteComponent() {
   return (
     <>
       <AuthForm
-        action={action}
+        action={(data) => action({ data })}
         status={status}
         formConfig={formConfig}
         inputConfig={inputConfig}

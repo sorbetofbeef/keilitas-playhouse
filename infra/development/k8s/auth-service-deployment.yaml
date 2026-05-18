@@ -30,7 +30,11 @@ spec:
                 secretKeyRef:
                   name: postgres-secrets
                   key: uri
-
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: session
+                  key: secret
 ---
 apiVersion: v1
 kind: Service

@@ -3,7 +3,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: postgres-pvc
   labels:
-    app: postgres
+    app: postgres-db
 spec:
   accessModes:
     - ReadWriteOnce
@@ -14,25 +14,26 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: postgres
+  name: postgres-db
 spec:
+  replicas: 1
   selector:
     matchLabels:
-      app: postgres
+      app: postgres-db
   template:
     metadata:
       labels:
-        app: postgres
+        app: postgres-db
     spec:
       containers:
-        - name: postgres
-          image: postgres:15
+        - name: postgres-db
+          image: postgres:15.17-trixie
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
           volumeMounts:
-            - name: postgres-storage
-              mountPath: /var/lib/postgresql/data
+            - name: postgres-data
+              mountPath: /var/lib/postgres/data
           resources:
             requests:
               cpu: "100m"
@@ -57,20 +58,21 @@ spec:
                   name: postgres-secrets
                   key: user
       volumes:
-        - name: postgres-storage
+        - name: postgres-data
           persistentVolumeClaim:
             claimName: postgres-pvc
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: postgres
+  name: postgres-db
   labels:
-    app: postgres
+    app: postgres-db
 spec:
   selector:
-    app: postgres
+    app: postgres-db
   ports:
-    - protocol: TCP
-      port: 5432
+    - port: 5432
       targetPort: 5432
+      name: postgres-db
+  type: NodePort

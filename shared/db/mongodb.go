@@ -15,22 +15,21 @@ import (
 type DB int
 
 const (
-	ImagesCollection       = "media"
-	ImageConfigCollection  = "image_processor"
-	AvatarConfigCollection = "avatar_processor"
-	UsersCollection        = "users"
-	AuthCollection         = "auth"
-	MONOGODB_URI           = "mongodb+srv://me:p443ck1s2dg1@keilitasplayhouse.y24s4rb.mongodb.net/?appName=keilitasPlayhouse"
+	ImagesCollection = "media"
+	VideosCollection = "videos"
+	UsersCollection  = "users"
+	AuthCollection   = "auth"
+	MONOGODB_URI     = "mongodb+srv://me:p443ck1s2dg1@keilitasplayhouse.y24s4rb.mongodb.net/?appName=keilitasPlayhouse"
 )
 
 const (
 	UserDB DB = iota
 	ImageDB
 	AuthDB
-	ImageProcessorDB
+	VideoDB
 )
 
-var dbMap = map[DB]string{UserDB: "keilitasPlayhouse", ImageDB: "media", AuthDB: "auth", ImageProcessorDB: "image_processor"}
+var dbMap = map[DB]string{UserDB: "keilitasPlayhouse", ImageDB: "media", AuthDB: "auth", VideoDB: "videos"}
 
 type MongoConfig struct {
 	URI      string

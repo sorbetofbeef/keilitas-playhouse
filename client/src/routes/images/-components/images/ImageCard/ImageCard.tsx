@@ -1,5 +1,5 @@
-import { ImageTitleCard } from "@/core/components/surfaces/Card"
 import type { ImageModel } from "@/models/image"
+import { ImageTitleCard } from "@/core/components/surfaces/Card"
 
 interface ImageCardProps {
   image: ImageModel
@@ -14,7 +14,7 @@ export const ImageCard = ({ image }: ImageCardProps) => {
       content={{
         title: image.title,
         subTitle: image.description,
-        contentConfig: image.config.config?.sm,
+        contentConfig: image.details.varients?.sm,
       }}
     ></ImageTitleCard>
   )

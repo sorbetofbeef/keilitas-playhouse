@@ -32,6 +32,7 @@ const (
 	NotFound
 	Internal
 	Token
+	Transcoding
 	Unknown
 	System
 )
@@ -55,8 +56,9 @@ var (
 	/* 9 */ notFound *ErrorMessage = &ErrorMessage{status: 404, msg: [2]string{"NOT FOUND ERROR", "requested asset or data does not exist"}}
 	/* 10 */ internal *ErrorMessage = &ErrorMessage{status: 500, msg: [2]string{"INTERNAL ERROR", "internal server error"}}
 	/* 11 */ token *ErrorMessage = &ErrorMessage{status: 403, msg: [2]string{"TOKEN ERROR", "malformed or otherwise invalid token found"}}
-	/* 12 */ unknown *ErrorMessage = &ErrorMessage{status: 500, msg: [2]string{"UNKNOWN ERROR", "action inexplicately failed"}}
-	/* 13 */ system *ErrorMessage = &ErrorMessage{status: 0, msg: [2]string{"SYSTEM ERROR", "service failed to execute properly"}}
+	/* 12 */ transcoding *ErrorMessage = &ErrorMessage{status: 500, msg: [2]string{"TRANSCODING ERROR", "failed to transcode video file to hls"}}
+	/* 13 */ unknown *ErrorMessage = &ErrorMessage{status: 500, msg: [2]string{"UNKNOWN ERROR", "action inexplicately failed"}}
+	/* 14 */ system *ErrorMessage = &ErrorMessage{status: 0, msg: [2]string{"SYSTEM ERROR", "service failed to execute properly"}}
 )
 
 func (e ErrorMessage) String() string {
@@ -76,8 +78,9 @@ var errorMap = map[ErrorIndex]*ErrorMessage{
 	9:  notFound,
 	10: internal,
 	11: token,
-	12: unknown,
-	13: system,
+	12: transcoding,
+	13: unknown,
+	14: system,
 }
 
 type ServerError struct {

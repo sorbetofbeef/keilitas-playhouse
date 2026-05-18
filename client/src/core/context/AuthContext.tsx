@@ -13,7 +13,7 @@ import type { ReactNode } from 'react'
 import { handleServiceError } from '@/lib/errors/errors'
 import { APIError } from '@/lib/errors/server-errors'
 import { authReducer, userSkeleton } from '@/services/auth/authReducer'
-import { renewAuth } from '@/services/auth/service'
+import { renewAuth } from '@/services/auth/auth.server'
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [auth, dispatch] = useReducer(authReducer, userSkeleton)

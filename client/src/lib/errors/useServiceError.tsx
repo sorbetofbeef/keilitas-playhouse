@@ -1,6 +1,6 @@
-import { useCallback } from "react"
-import { useToast } from "@/core/components/notifications/Toast/ToastContext"
-import { handleServiceError } from "./errors"
+import { useCallback } from 'react'
+import { handleServiceError } from './errors'
+import { useToast } from '@/core/components/notifications/Toast/ToastContext'
 
 function useServiceError() {
   const { addToast } = useToast()

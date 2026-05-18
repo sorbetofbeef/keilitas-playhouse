@@ -7,6 +7,7 @@ import (
 	"github.com/sorbetofbeef/keilitas-playhouse/services/user-service/internal/domain"
 	"github.com/sorbetofbeef/keilitas-playhouse/services/user-service/internal/infra/events"
 	pb "github.com/sorbetofbeef/keilitas-playhouse/shared/proto/users"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/types"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -85,7 +86,7 @@ func (h *usergRPCHandler) UpdateUser(ctx context.Context, req *pb.UpdateRequest)
 		Email:    req.GetEmail(),
 		Username: req.GetUsername(),
 		AboutMe:  req.GetAboutMe(),
-		AvatarConfig: &domain.AvatarConfig{
+		AvatarConfig: &types.Details{
 			Filename:   req.GetAvatarOpts().GetFilename(),
 			IsPortrait: req.GetAvatarOpts().GetIsPortrait(),
 		},

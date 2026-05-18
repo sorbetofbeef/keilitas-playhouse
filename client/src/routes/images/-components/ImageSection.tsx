@@ -1,10 +1,10 @@
-import { Box } from "@/core/components/containers/Box"
-import { Spinner } from "@/core/components/loading/Spinner"
-import { Paper } from "@/core/components/surfaces/Paper"
-import type { ImageModel } from "@/models/image"
-import ImageContent from "./image/ImageContent"
-import { ImageFooter } from "./image/ImageFooter"
-import { ImageHeader } from "./image/ImageHeader"
+import ImageContent from './image/ImageContent'
+import { ImageFooter } from './image/ImageFooter'
+import { ImageHeader } from './image/ImageHeader'
+import type { ImageModel } from '@/models/image'
+import { Box } from '@/core/components/containers/Box'
+import { Spinner } from '@/core/components/loading/Spinner'
+import { Paper } from '@/core/components/surfaces/Paper'
 
 interface ImageSectionProps {
   image?: ImageModel

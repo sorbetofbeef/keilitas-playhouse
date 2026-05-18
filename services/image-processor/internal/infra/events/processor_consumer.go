@@ -30,19 +30,19 @@ func (c *ProcessorConsumer) Listen(ctx context.Context) error {
 		if err := json.Unmarshal(msg.Body, &message); err != nil {
 			return errors.New(errors.Decoding, err, "json.Unmarshal")
 		}
-		var payload messaging.ImageEventData
+		var payload messaging.MediaEventData
 		if err := json.Unmarshal(message.Data, &payload); err != nil {
 			return errors.New(errors.Decoding, err, "json.Unmarshal")
 		}
 
 		switch msg.RoutingKey {
-		case contracts.ProcessorCmdProcessImage:
+		case contracts.ImgProcessorCmdProcessImage:
 			{
 				if err := c.handleProcessImage(ctx, &payload); err != nil {
 					return errors.New(errors.API, err, "c.handleProcessImage")
 				}
 			}
-		case contracts.ProcessorCmdProcessAvatar:
+		case contracts.ImgProcessorCmdProcessAvatar:
 			{
 				if err := c.handleProcessAvatar(ctx, &payload); err != nil {
 					return errors.New(errors.API, err, "c.handleProcessAvatar")
@@ -53,9 +53,8 @@ func (c *ProcessorConsumer) Listen(ctx context.Context) error {
 	})
 }
 
-func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *messaging.ImageEventData) error {
+func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *messaging.MediaEventData) error {
 	contentType := types.ImageContent
-	sizes := domain.GetDefaultImageSizes()
 	req := domain.ImageOpts{
 		ID:          payload.ID,
 		OwnerID:     payload.OwnerID,
@@ -63,7 +62,6 @@ func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *mes
 		Filename:    payload.Filename,
 		ContentType: &contentType,
 		IsPortrait:  payload.IsPortrait,
-		Sizes:       sizes,
 	}
 
 	config, err := c.service.ProcessImage(ctx, &req)
@@ -71,24 +69,13 @@ func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *mes
 		return errors.New(errors.API, err, "c.service.ProcessImage")
 	}
 
-	res := messaging.ProcessorResponseData{
-		ID:         config.ID.Hex(),
-		OwnerID:    config.OwnerID,
-		Filename:   config.Filename,
-		IsPortrait: config.IsPortrait,
-		Images:     make(map[string]*messaging.Image),
-		CreatedAt:  config.CreatedAt.Time(),
-		UpdatedAt:  config.UpdatedAt.Time(),
+	res := messaging.ImgProcessorResponseData{
+		ID:        config.ID.Hex(),
+		OwnerID:   config.OwnerID,
+		Details:   config.Details,
+		CreatedAt: config.CreatedAt.Time(),
+		UpdatedAt: config.UpdatedAt.Time(),
 	}
-
-	for size, conf := range config.Images {
-		res.Images[size] = &messaging.Image{
-			Alt:  conf.Alt,
-			Path: conf.Path,
-			Res:  conf.Res,
-		}
-	}
-
 	data, err := json.Marshal(&res)
 	if err != nil {
 		return errors.New(errors.Encoding, err, "json.Marshal")
@@ -102,7 +89,7 @@ func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *mes
 	return c.rabbitmq.PublishMessage(ctx, messaging.UserExchange, contracts.ImageCmdUpdateConfig, &message)
 }
 
-func (c *ProcessorConsumer) handleProcessAvatar(ctx context.Context, payload *messaging.ImageEventData) error {
+func (c *ProcessorConsumer) handleProcessAvatar(ctx context.Context, payload *messaging.MediaEventData) error {
 	req := domain.AvatarOpts{
 		OwnerID:  payload.OwnerID,
 		Alt:      payload.Alt,
@@ -114,21 +101,12 @@ func (c *ProcessorConsumer) handleProcessAvatar(ctx context.Context, payload *me
 		return errors.New(errors.API, err, "c.service.ProcessAvatar")
 	}
 
-	res := messaging.ProcessorResponseData{
-		ID:         image.ID.Hex(),
-		OwnerID:    image.OwnerID,
-		Filename:   image.Filename,
-		IsPortrait: image.IsPortrait,
-		Images:     make(map[string]*messaging.Image),
-		CreatedAt:  image.CreatedAt.Time(),
-		UpdatedAt:  image.UpdatedAt.Time(),
-	}
-	for size, conf := range image.Images {
-		res.Images[size] = &messaging.Image{
-			Alt:  conf.Alt,
-			Path: conf.Path,
-			Res:  conf.Res,
-		}
+	res := messaging.ImgProcessorResponseData{
+		ID:        image.ID.Hex(),
+		OwnerID:   image.OwnerID,
+		Details:   image.Details,
+		CreatedAt: image.CreatedAt.Time(),
+		UpdatedAt: image.UpdatedAt.Time(),
 	}
 
 	data, err := json.Marshal(&res)

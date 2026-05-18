@@ -1,17 +1,19 @@
 import type { HttpMethod } from '@/core/types'
 
-const BASE_URL = 'http://localhost:8081'
+const BASE_URL = 'http://api-gateway:8081'
+
+type EndpointInit = `${HttpMethod} ${string}`
 
 export class Endpoint {
   self: [string, HttpMethod]
   queries: Array<[k: string, v: string]> = []
   values: Record<string, string> = {}
   baseURL: string
-  private valueTest = /\{[A-Za-z0-9_-]+}/
+  private valueTest = /\{[A-Za-z0-9_-]+}/g
   private queryString = ''
 
   constructor(
-    endpoint: string,
+    endpoint: string | EndpointInit,
     opts?: {
       baseURL?: string
       queries?: Array<[k: string, v: string]>
@@ -70,8 +72,9 @@ export class Endpoint {
     this.self = [url, method]
   }
   getURL() {
-    // return new URL(this.self[0], this.baseURL)
-    return this.self
+    const url = new URL(this.self[0], this.baseURL)
+    return [url, this.self[1]] as [URL, HttpMethod]
+    // return this.self
   }
   getQueries() {
     console.log(this.queries)

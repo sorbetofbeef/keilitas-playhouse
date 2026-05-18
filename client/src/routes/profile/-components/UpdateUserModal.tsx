@@ -10,7 +10,7 @@ interface UpdateUserModalProps {
   handleCloseModal: () => void
   fileOpts: FileInputOptions
   inputOpts: Array<BaseInputConfig>
-  action: (formData: FormData) => void
+  action: (data: { data: FormData }) => void
 }
 
 export const UpdateUserModal = ({
@@ -32,7 +32,7 @@ export const UpdateUserModal = ({
       }}
     >
       <Form
-        action={action}
+        action={(data) => action({ data })}
         reset={(event) => {
           handleCloseModal()
           event.target.dispatchEvent(event.nativeEvent)

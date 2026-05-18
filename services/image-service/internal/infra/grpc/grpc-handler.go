@@ -7,6 +7,7 @@ import (
 	"github.com/sorbetofbeef/keilitas-playhouse/services/image-service/internal/domain"
 	"github.com/sorbetofbeef/keilitas-playhouse/services/image-service/internal/infra/events"
 	pbi "github.com/sorbetofbeef/keilitas-playhouse/shared/proto/images"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/types"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -38,7 +39,7 @@ func (h *imagesgRPCHandler) CreateImage(ctx context.Context, req *pbi.CreateImag
 		OwnerID:     ownerID,
 		Title:       title,
 		Description: description,
-		ImageConfig: &domain.ImageConfig{
+		Details: &types.Details{
 			IsPortrait: imageOpts.GetIsPortrait(),
 			Filename:   imageOpts.GetFilename(),
 		},

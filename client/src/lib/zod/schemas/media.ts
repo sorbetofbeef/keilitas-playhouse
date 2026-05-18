@@ -28,3 +28,7 @@ export const VIDEO_SCHEMA = z
   .max(VIDEO_SIZE_LIMIT, {
     error: "File size should not exceed 5GB",
   })
+
+export const VIDEO_NAME_SCHEMA = z
+  .string()
+  .refine((fn) => /[\w-]+\.(mp4|mov|mpeg|oog|webm)/.test(fn))

@@ -1,10 +1,7 @@
-import { createPortal } from 'react-dom'
-import { createClientOnlyFn } from '@tanstack/react-start'
-import { useRef } from 'react'
-import { ClientOnly } from '@tanstack/react-router'
 import useMediaQuery from '../hooks/useMediaQuery'
 import { ToastContainer } from './notifications/Toast/ToastContainer'
 import { useToast } from './notifications/Toast/ToastContext'
+import { PortalWrapper } from './modals/PortalWrapper'
 import type { ReactNode } from 'react'
 
 const MainContainer = ({
@@ -14,25 +11,16 @@ const MainContainer = ({
   children: ReactNode
   id: string
 }) => {
-  const getToastTarget = createClientOnlyFn(() => {
-    return document.getElementById('toasts')
-  })
   const isMobile = useMediaQuery('(max-width: 768px)')
   const { toasts, removeToast } = useToast()
-  const toastTarget = useRef<HTMLElement | null>(getToastTarget())
   return (
     <>
-      <ClientOnly>
-        {toastTarget.current ?
-          createPortal(
-            <ToastContainer
-              toasts={toasts}
-              removeToasts={removeToast}
-            />,
-            toastTarget.current,
-          )
-        : null}
-      </ClientOnly>
+      <PortalWrapper id='toasts'>
+        <ToastContainer
+          toasts={toasts}
+          removeToasts={removeToast}
+        />
+      </PortalWrapper>
       <main
         id={id}
         style={{

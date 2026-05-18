@@ -1,20 +1,3 @@
-import type { AxiosResponse } from 'axios'
-
-interface CustomError extends Error {
-  code: number
-  info: AxiosResponse
-}
-
-export class ErrorResponse extends Error implements CustomError {
-  code: number
-  info: AxiosResponse
-  constructor(message: string, res: AxiosResponse) {
-    super(message)
-    this.code = res.status
-    this.info = res
-  }
-}
-
 type SessionErrorType = 'set' | 'get' | 'delete' | 'update'
 
 export class SessionError extends Error {

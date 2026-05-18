@@ -30,7 +30,7 @@ func (c *ProcessorConsumer) Listen(ctx context.Context) error {
 		if err := json.Unmarshal(msg.Body, &message); err != nil {
 			return errors.New(errors.Decoding, err, "json.Unmarshal")
 		}
-		var payload messaging.ProcessorResponseData
+		var payload messaging.ImgProcessorResponseData
 		if err := json.Unmarshal(message.Data, &payload); err != nil {
 			return errors.New(errors.Decoding, err, "json.Unmarshal")
 		}
@@ -47,21 +47,11 @@ func (c *ProcessorConsumer) Listen(ctx context.Context) error {
 	})
 }
 
-func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *messaging.ProcessorResponseData) error {
+func (c *ProcessorConsumer) handleProcessImage(ctx context.Context, payload *messaging.ImgProcessorResponseData) error {
 	image := domain.ImageConfig{
-		ID:         payload.ID,
-		OwnerID:    payload.OwnerID,
-		Filename:   payload.Filename,
-		IsPortrait: payload.IsPortrait,
-		Config:     make(map[string]*domain.Config, len(payload.Images)),
-	}
-
-	for size, config := range payload.Images {
-		image.Config[size] = &domain.Config{
-			Alt:  config.Alt,
-			Path: config.Path,
-			Res:  config.Res,
-		}
+		ID:      payload.ID,
+		OwnerID: payload.OwnerID,
+		Details: payload.Details,
 	}
 
 	imageModel, err := c.service.UpdateProcessedImage(ctx, &image)

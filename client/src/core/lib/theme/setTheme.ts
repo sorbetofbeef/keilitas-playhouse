@@ -1,24 +1,3 @@
-import type {
-  Activations,
-  Align,
-  Animations,
-  BorderSizes,
-  Borders,
-  Durations,
-  Elevations,
-  Flow,
-  Justify,
-  PositionOpts,
-  Positions,
-  Shapes,
-  Sizes,
-  Spacing,
-  Steps,
-  TextDecorations,
-  TextSizes,
-  Transitions,
-  ZIndex,
-} from "@/core/types"
 import {
   setAlignment,
   setAnimation,
@@ -37,10 +16,29 @@ import {
   setTextSize,
   setTransition,
   setZIndex,
-  type ThemeConfig,
-  type ThemeOpts,
-} from "./theme"
-import type { TargetConfig, Varients } from "./types"
+} from './theme'
+import type { ThemeConfig, ThemeOpts } from './theme'
+import type {
+  Activations,
+  Align,
+  Animations,
+  BorderSizes,
+  Borders,
+  Elevations,
+  Flow,
+  Justify,
+  PositionOpts,
+  Positions,
+  Shapes,
+  Sizes,
+  Spacing,
+  Steps,
+  TextDecorations,
+  TextSizes,
+  Transitions,
+  ZIndex,
+} from '@/core/types'
+import type { TargetConfig, Varients } from './types'
 
 export const configMap: TargetConfig = {
   align: setAlignment,
@@ -72,15 +70,15 @@ export default function setTheme(
       if (v) {
         if (configMap[k]) {
           switch (k) {
-            case "colorScheme": {
+            case 'colorScheme': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Varients),
               }
               break
             }
-            case "transition": {
-              if (v[0] === "none") {
+            case 'transition': {
+              if (v[0] === 'none') {
                 break
               }
               config = {
@@ -89,29 +87,29 @@ export default function setTheme(
               }
               break
             }
-            case "shape": {
+            case 'shape': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Shapes),
               }
               break
             }
-            case "gap": {
+            case 'gap': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Spacing),
               }
               break
             }
-            case "padding": {
+            case 'padding': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Spacing),
               }
               break
             }
-            case "animate": {
-              if (v[0] === "none") {
+            case 'animate': {
+              if (v[0] === 'none') {
                 break
               }
               config = {
@@ -120,40 +118,40 @@ export default function setTheme(
                   v[0] as Activations,
                   v[1] as Animations,
                   v[2] as Steps,
-                  v[3] as Durations,
+                  v[3],
                 ),
               }
               break
             }
-            case "position": {
+            case 'position': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Positions, v[1] as PositionOpts),
               }
               break
             }
-            case "justify": {
+            case 'justify': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Justify),
               }
               break
             }
-            case "align": {
+            case 'align': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Align),
               }
               break
             }
-            case "shadows": {
+            case 'shadows': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Varients, v[1] as Elevations),
               }
               break
             }
-            case "borders": {
+            case 'borders': {
               config = {
                 ...config,
                 [k]: configMap[k](
@@ -164,35 +162,35 @@ export default function setTheme(
               }
               break
             }
-            case "flow": {
+            case 'flow': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Flow),
               }
               break
             }
-            case "size": {
+            case 'size': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Record<Sizes, string>, v[1] as Sizes),
               }
               break
             }
-            case "textColor": {
+            case 'textColor': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Varients),
               }
               break
             }
-            case "textDecorations": {
+            case 'textDecorations': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as Array<TextDecorations>),
               }
               break
             }
-            case "textSize": {
+            case 'textSize': {
               config = {
                 ...config,
                 [k]: configMap[k](
@@ -202,7 +200,7 @@ export default function setTheme(
               }
               break
             }
-            case "z": {
+            case 'z': {
               config = {
                 ...config,
                 [k]: configMap[k](v[0] as ZIndex),

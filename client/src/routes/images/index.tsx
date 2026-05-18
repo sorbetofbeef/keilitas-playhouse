@@ -1,27 +1,33 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
 import { ImageCard } from './-components/images/ImageCard/ImageCard'
 import { Images } from './-components/images/Images'
-import { useFetchAllImagesQuery } from '@/services/images/useImageQueries'
+import { allImagesQueryOpts } from '@/services/images/imageQueries'
 
 export const Route = createFileRoute('/images/')({
   component: RouteComponent,
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(allImagesQueryOpts())
+  },
 })
 
 function RouteComponent() {
-  const { images } = useFetchAllImagesQuery()
+  const { status, data: images } = useQuery(allImagesQueryOpts())
 
-  if (images) {
-    return (
-      <Images>
-        {images.map((image) =>
-          image.id ?
-            <ImageCard
-              key={image.id}
-              image={image}
-            />
-          : null,
-        )}
-      </Images>
-    )
+  if (status !== 'pending') {
+    if (images) {
+      return (
+        <Images>
+          {images.map((image) =>
+            image.id ?
+              <ImageCard
+                key={image.id}
+                image={image}
+              />
+            : null,
+          )}
+        </Images>
+      )
+    }
   }
 }

@@ -1,11 +1,24 @@
+import { useEffect, useState } from 'react'
+import { useServerFn } from '@tanstack/react-start'
 import { NavBarWrapper } from './NavBarWrapper'
 import type { NavRoute } from './NavBar.types'
 import type { AuthModel } from '@/models/auth'
 import useAuthService from '@/services/auth/useAuthService'
+import { getAuthSession } from '@/lib/session/session'
 
-export const NavBar = ({ auth }: { auth: AuthModel | undefined }) => {
+export const NavBar = () => {
+  const getAuth = useServerFn(getAuthSession)
   const { logout } = useAuthService()
   const { logoutFn, status, err } = logout
+  const [auth, setAuth] = useState<AuthModel | undefined>()
+
+  useEffect(() => {
+    const getAuthUser = async () => {
+      setAuth(await getAuth())
+    }
+
+    getAuthUser()
+  }, [])
 
   const nav = {
     profile: { to: '/profile', label: 'User', focus: false },

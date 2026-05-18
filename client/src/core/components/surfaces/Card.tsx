@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router"
 import { motion } from "motion/react"
-import type { ReactNode } from "react"
-import type { Sizes, TextSizes } from "../../types"
 import { StaticImage } from "../images/Image"
-import type { BaseImageProps } from "../images/Image.types"
 import { Heading } from "../typography/Heading"
 import { SubHeading } from "../typography/SubHeading"
+import type { ReactNode } from "react"
+import type { Sizes, TextSizes } from "../../types"
+import type { BaseImageProps } from "../images/Image.types"
 import type {
   BaseCardProps,
   CardProps,
-  HoverableCardProps,
   HoverTransition,
+  HoverableCardProps,
 } from "./Card.types"
 
 interface ClickableProps {
@@ -163,7 +163,7 @@ export const ImageTitleCard = ({
   hidden = false,
   sx = {},
 }: Partial<CardProps>) => {
-  const { title, subTitle, contentConfig } = content!
+  const { title, subTitle, contentConfig } = content
 
   const titleSize = {
     xl: "lg",
@@ -217,7 +217,7 @@ export const ImageTitleInfoCard = ({
   hidden = false,
   sx = {},
 }: Partial<CardProps>) => {
-  const { title, contentConfig } = content!
+  const { title, contentConfig } = content
   return (
     <BaseCard
       className={className}

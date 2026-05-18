@@ -1,22 +1,27 @@
-import type { APIResponse, ResponseError } from '@/types/contracts'
+import type { ResponseError } from '@/types/contracts'
 
 class APIError extends Error {
   status: number
   statusText: string
-  req?: Request
-  res?: Response
 
-  constructor(message: string, res: Response, req?: Request) {
+  constructor({
+    data,
+    status,
+    statusText,
+  }: {
+    data: string
+    status: number
+    statusText: string
+  }) {
+    const message = data
     super(message)
-    this.status = res.status
-    this.statusText = res.statusText
-    this.req = req
-    this.res = res
+    this.status = status
+    this.statusText = statusText
   }
 }
 
 export function handleAPIError(err: ResponseError) {
-  return new APIError(err.data, err.res, err.req)
+  return new APIError(err)
 }
 
 export { APIError }

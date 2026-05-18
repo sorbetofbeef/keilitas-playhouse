@@ -41,7 +41,9 @@ const AuthUserValidation = z.object({
   user_email: z.email().min(5),
   user_role: z.enum(['user', 'guest', 'admin', 'creator']).optional(),
   access_token: z.jwt({ alg: 'HS256' }),
-  access_expirey: z.string().min(5),
+  refresh_token: z.jwt({ alg: 'HS256' }),
+  access_expirey: z.date(),
+  refresh_expirey: z.date(),
 })
 
 export { LoginValidation, RegisterValidation, AuthUserValidation }

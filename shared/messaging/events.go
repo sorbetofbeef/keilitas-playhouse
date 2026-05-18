@@ -5,6 +5,8 @@ import (
 
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/proto/images"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/proto/users"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/proto/videos"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/types"
 )
 
 const (
@@ -12,41 +14,45 @@ const (
 	CreateAvatarRequestQueue           = "create_avatar_request"
 	UpdateUserRequestQueue             = "update_user_request"
 	ProcessImageRequestQueue           = "process_image_request"
+	ProcessVideoRequestQueue           = "process_video_request"
 	NotifyUsersEventResponseQueue      = "notify_user_event_response"
 	NotifyImagesUpdateImageConfigQueue = "notify_images_update_image_config"
+	NotifyVideosUpdateVideoConfigQueue = "notify_videos_update_video_config"
 	NotifyUsersUpdateAvatarConfigQueue = "notify_users_update_avatar_config"
 )
 
 const (
 	CreateUserCommand       = "user.cmd.create"
 	UpdateUserCommand       = " user.cmd.update"
-	ProcessorCommands       = "processor.cmd.*"
+	ImageProcessorCommands  = "processor.cmd.*"
+	VideoProcessorCommands  = "video-processor.cmd.*"
 	NotifyEvents            = "*.event.*"
 	UserAvatarConfigCommand = "user.cmd.update_config"
 	ImageConfigCommand      = "image.cmd.update_config"
+	VideoConfigCommand      = "video.cmd.update_config"
 )
 
-type ImageEventData struct {
-	ID          string              `json:"id"`
-	OwnerID     string              `json:"owner_id"`
-	Alt         string              `json:"alt"`
-	ContentType string              `json:"content_type"`
-	Filename    string              `json:"filename"`
-	IsPortrait  bool                `json:"is_portrait"`
-	Sizes       map[string][2]int32 `json:"sizes"`
+type MediaEventData struct {
+	ID          string `json:"id"`
+	OwnerID     string `json:"owner_id"`
+	Alt         string `json:"alt"`
+	ContentType string `json:"content_type"`
+	Filename    string `json:"filename"`
+	IsPortrait  bool   `json:"is_portrait"`
 }
 
 type UpdateEventData struct {
-	User         *UpdateUserRequest  `json:"user,omitempty"`
-	UpdatedImage *UpdateImageRequest `json:"updated_image,omitempty"`
+	User         *UpdateUserRequest `json:"user,omitempty"`
+	UpdatedImage *UpdateMediaData   `json:"updated_image,omitempty"`
+	UpdatedVideo *UpdateMediaData   `json:"updated_video,omitempty"`
 }
 
-type DeleteRequest struct {
+type DeleteMediaRequest struct {
 	ID      string `json:"id"`
 	OwnerID string `json:"owner_id"`
 }
 
-type UpdateImageRequest struct {
+type UpdateMediaData struct {
 	ID      string `json:"id"`
 	OwnerID string `json:"owner_id"`
 	Alt     string `json:"alt"`
@@ -83,20 +89,25 @@ type UserEventData struct {
 	UpdatedAt  time.Time   `json:"updated_at"`
 }
 
-type Image struct {
-	Alt  string   `json:"alt"`
-	Path string   `json:"path"`
-	Res  [2]int32 `json:"res"`
+type VidProcessorResponseData struct {
+	ID        string           `json:"id"`
+	OwnerID   string           `json:"owner_id"`
+	Details   *types.Details   `json:"details"`
+	Previews  []*types.Details `json:"previews"`
+	CreatedAt time.Time        `json:"created_at"`
+	UpdatedAt time.Time        `json:"updated_at"`
 }
 
-type ProcessorResponseData struct {
-	ID         string            `json:"id"`
-	IsPortrait bool              `json:"is_portrait"`
-	OwnerID    string            `json:"owner_id"`
-	Filename   string            `json:"filename"`
-	Images     map[string]*Image `json:"images"`
-	CreatedAt  time.Time         `json:"created_at"`
-	UpdatedAt  time.Time         `json:"updated_at"`
+type ImgProcessorResponseData struct {
+	ID        string         `json:"id"`
+	OwnerID   string         `json:"owner_id"`
+	Details   *types.Details `json:"details"`
+	CreatedAt time.Time      `json:"created_at"`
+	UpdatedAt time.Time      `json:"updated_at"`
+}
+
+type VideoResponseData struct {
+	Video *videos.Video `json:"video"`
 }
 
 type ImageResponseData struct {

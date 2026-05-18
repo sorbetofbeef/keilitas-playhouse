@@ -15,8 +15,8 @@ spec:
       containers:
         - name: image-processor
           image: sorbetofbeef/keilitas-playhouse-image-processor:latest
-          ports:
-            - containerPort: 9096
+          # ports:
+          #   - containerPort: 9096
           resources:
             requests:
               memory: "64Mi"
@@ -24,16 +24,16 @@ spec:
             limits:
               memory: "128Mi"
               cpu: "200m"
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: image-processor
-spec:
-  selector:
-    app: image-processor
-  ports:
-    - port: 9096
-      name: grpc
-      targetPort: 9096
-  type: ClusterIP
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: image-processor
+# spec:
+#   selector:
+#     app: image-processor
+#   ports:
+#     - port: 9096
+#       name: grpc
+#       targetPort: 9096
+#   type: ClusterIP

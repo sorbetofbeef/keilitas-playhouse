@@ -1,19 +1,29 @@
-import { createRouter } from '@tanstack/react-router'
-import { QueryClient } from '@tanstack/react-query'
-import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
-import { routeTree } from './routeTree.gen'
-import { NotFound } from './core/components/errors/NotFoundError'
-import { DefaultCatchBoundary } from './core/components/errors/DefaultCatchComponent'
+import { createRouter } from "@tanstack/react-router"
+import { QueryClient } from "@tanstack/react-query"
+import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
+import { routeTree } from "./routeTree.gen"
+import { NotFound } from "./core/components/errors/NotFoundError"
+import { DefaultCatchBoundary } from "./core/components/errors/DefaultCatchComponent"
+import { getAuthSession } from "./lib/session/session"
 
 // Create a new router instance
-export const getRouter = () => {
-  const queryClient = new QueryClient()
+export const getRouter = async () => {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 1000 * 20,
+      },
+    },
+  })
+
+  const auth = await getAuthSession()
+
   const router = createRouter({
     context: {
       queryClient,
-      auth: undefined,
+      auth: auth,
     },
-    defaultPreload: 'intent',
+    defaultPreload: "intent",
     routeTree,
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
@@ -27,7 +37,7 @@ export const getRouter = () => {
   return router
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof getRouter>
   }

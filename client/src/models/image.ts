@@ -1,26 +1,20 @@
 import type { ImageSizes } from "@/core/types"
-
-export interface ImageDetail {
-  [k: string]: string | [number, number]
-  alt: string
-  path: string
-  res: [number, number]
-}
+import type { VariantDetail } from "./processor"
 
 export interface ImageConfig {
-  [k: string]: string | boolean | Record<ImageSizes, ImageDetail> | undefined
+  [k: string]: string | boolean | Record<ImageSizes, VariantDetail> | undefined
   is_portrait: boolean
   filename: string
-  config?: Record<ImageSizes, ImageDetail>
+  varients?: Record<ImageSizes, VariantDetail>
 }
 
 export interface ImageModel {
-  [k: string]: string | ImageConfig | undefined
-  id?: string
+  [k: string]: string | ImageConfig
+  id: string
   owner_id: string
   title: string
   description: string
-  config: ImageConfig
-  created_at?: string
-  updated_at?: string
+  details: ImageConfig
+  created_at: string
+  updated_at: string
 }

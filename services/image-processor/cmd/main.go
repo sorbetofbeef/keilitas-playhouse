@@ -10,7 +10,6 @@ import (
 	"github.com/sorbetofbeef/keilitas-playhouse/services/image-processor/internal/infra/events"
 	"github.com/sorbetofbeef/keilitas-playhouse/services/image-processor/internal/service"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/cloud"
-	"github.com/sorbetofbeef/keilitas-playhouse/shared/db"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/env"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/messaging"
 )
@@ -28,17 +27,6 @@ func main() {
 		signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
 		<-sigCh
 		cancel()
-	}()
-
-	mongoClient, err := db.NewMongoClient(ctx, db.GetDefaultConfig(db.ImageProcessorDB))
-	if err != nil {
-		log.Printf("Failed to create mongo client: %v", err)
-		return
-	}
-	defer func() {
-		if err := mongoClient.Disconnect(ctx); err != nil {
-			log.Fatalf("failed to disconnect mongo client: %v", err)
-		}
 	}()
 
 	cloudClient, err := cloud.NewCloudStorageClient(ctx)

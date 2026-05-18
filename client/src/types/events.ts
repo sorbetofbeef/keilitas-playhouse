@@ -24,6 +24,15 @@ export interface ProcessAvatarEventData {
   filename: string
 }
 
+export interface ProcessVideoEventData {
+  id: string
+  is_portrait: boolean
+  owner_id: string
+  alt: string
+  filename: string
+  content_type: ContentType
+}
+
 export interface ProcessImageEventData {
   id: string
   is_portrait: boolean
@@ -32,5 +41,4 @@ export interface ProcessImageEventData {
   filename: string
   content_type: ContentType
   anchor: ImageAnchor
-  sizes: Map<string, { res: { x: number; y: number } }>
 }

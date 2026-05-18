@@ -1,22 +1,22 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { ToastContext } from './ToastContext'
-import type { QueryClient } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
-import type { AuthModel } from '@/models/auth'
-import type { ToastLevel, ToastModel } from './Toast.types'
-import { useEventsStream } from '@/hooks/ws/useEventsStream'
+import { useCallback, useEffect, useRef, useState } from "react"
+import { ToastContext } from "./ToastContext"
+import type { ReactNode } from "react"
+import type { ToastLevel, ToastModel } from "./Toast.types"
+import type { AuthModel } from "@/models/auth"
+import type { QueryClient } from "@tanstack/react-query"
+import { useEventsStream } from "@/hooks/ws/useEventsStream"
 
 export const ToastProvider = ({
   children,
   ctx,
   defaultDuration,
 }: {
-  ctx: { auth: AuthModel | undefined; queryClient: QueryClient }
   children: ReactNode
+  ctx: { auth: AuthModel | undefined; queryClient: QueryClient }
   defaultDuration: number
 }) => {
   const [toasts, setToasts] = useState<Array<ToastModel>>([])
-  const { auth } = ctx
+  const { auth, queryClient } = ctx
   const toastIDRef = useRef(Date.now())
   const userID = auth?.user_id ?? undefined
 
@@ -43,13 +43,19 @@ export const ToastProvider = ({
     setToasts((prevToasts) => prevToasts.filter((toast) => toast.id !== id))
   }, [])
 
-  const { queryClient: qc } = ctx
+  const { error } = useEventsStream({
+    userID: userID,
+    addToast,
+    ctx: queryClient,
+  })
 
-  const { error } = useEventsStream({ userID: userID, addToast, ctx: qc })
+  useEffect(() => {
+    console.log("From toast provider", auth)
+  }, [auth])
 
   useEffect(() => {
     if (error) {
-      addToast('error', error)
+      addToast("error", error)
     }
   }, [error, addToast])
 

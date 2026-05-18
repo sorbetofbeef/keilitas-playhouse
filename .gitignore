@@ -90,3 +90,6 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+client/bun.lock
+keys
+tools

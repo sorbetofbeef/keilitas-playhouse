@@ -2,7 +2,7 @@
 
 pushd /home/me/projects/keilitas-playhouse/client/ || exit
 
-bun install --frozen-lockfile
-bunx --bun vite build
+# bun install --frozen-lockfile
+# bunx --bun vite build
 
 popd || exit

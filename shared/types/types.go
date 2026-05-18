@@ -87,15 +87,6 @@ func (r *UserRole) String() string {
 }
 
 const (
-	MP4 VideoFormat = iota
-	MOV
-	MKV
-	AVI
-	WebM
-	WMV
-)
-
-const (
 	JPEG ImageFormat = iota
 	PNG
 	GIF
@@ -114,15 +105,6 @@ var imageExts = map[string]ImageFormat{
 	"tif":  TIFF,
 	"tiff": TIFF,
 	"bmp":  BMP,
-}
-
-var videoExts = map[string]VideoFormat{
-	"mp4":  MP4,
-	"mov":  MOV,
-	"avi":  AVI,
-	"wmv":  WMV,
-	"webm": WebM,
-	"mkv":  MKV,
 }
 
 const (
@@ -198,8 +180,8 @@ func (c ContentType) GetPath(ownerID string) string {
 
 func GetDefaultImageSizes() map[string][2]int32 {
 	sizeMap := map[string][2]int32{
-		"xl":        {1080, 1920},
-		"lg":        {720, 1280},
+		"xl":        {720, 1280},
+		"lg":        {540, 960},
 		"md":        {480, 854},
 		"sm":        {360, 640},
 		"xs":        {240, 426},

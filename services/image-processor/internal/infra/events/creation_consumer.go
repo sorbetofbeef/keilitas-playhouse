@@ -60,22 +60,12 @@ func (c *CreationConsumer) handleProcessDefaultAvatar(ctx context.Context, paylo
 		return errors.New(errors.API, err, "c.service.ProcessDefaultAvatar")
 	}
 
-	image := messaging.ProcessorResponseData{
-		OwnerID:    i.OwnerID,
-		IsPortrait: i.IsPortrait,
-		Filename:   i.Filename,
-		Images:     make(map[string]*messaging.Image, len(i.Images)),
-		CreatedAt:  i.CreatedAt.Time(),
-		UpdatedAt:  i.UpdatedAt.Time(),
+	image := messaging.ImgProcessorResponseData{
+		OwnerID:   i.OwnerID,
+		Details:   i.Details,
+		CreatedAt: i.CreatedAt.Time(),
+		UpdatedAt: i.UpdatedAt.Time(),
 	}
-	for size, conf := range i.Images {
-		image.Images[size] = &messaging.Image{
-			Alt:  conf.Alt,
-			Path: conf.Path,
-			Res:  conf.Res,
-		}
-	}
-
 	data, err := json.Marshal(&image)
 	if err != nil {
 		return errors.New(errors.Encoding, err, "json.Marshal")

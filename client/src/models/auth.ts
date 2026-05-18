@@ -7,12 +7,14 @@ export enum UserRole {
 }
 
 export interface AuthModel {
-  [k: string]: string | undefined
+  [k: string]: string | Date
   user_id: string
   username: string
   user_email: string
   access_token: string
-  access_expirey: string
+  refresh_token: string
+  access_expirey: Date
+  refresh_expirey: Date
 }
 
 export interface UpdateAuthFromUser {

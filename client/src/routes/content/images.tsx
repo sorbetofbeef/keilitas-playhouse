@@ -1,45 +1,57 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
-import { useState } from 'react'
-import UserImage from './-components/UserImage'
-import type { ChangeEvent } from 'react'
-import type { BaseInputConfig, FileInputOptions } from '@/core/types'
-import { TextIconButton } from '@/core/components/buttons/Button'
-import { ButtonGroup } from '@/core/components/buttons/ButtonGroup'
-import { Box } from '@/core/components/containers/Box'
-import { Field } from '@/core/components/forms/Field'
-import { FileInput } from '@/core/components/forms/FileInput'
-import { Form } from '@/core/components/forms/Form'
-import { Spinner } from '@/core/components/loading/Spinner'
-import { useModal } from '@/core/components/modals/hooks/useModal'
-import { PaperModal } from '@/core/components/modals/PaperModal'
-import { validateImage } from '@/lib/zod/validations/media'
-import { useFetchImagesQuery } from '@/services/images/useImageQueries'
-import useMutateImage from '@/services/images/useMutateImage'
-import { Text } from '@/core/components/typography/Text'
+import { createFileRoute, redirect } from "@tanstack/react-router"
+import { useState } from "react"
+import { useQuery } from "@tanstack/react-query"
+import UserMedia from "./-components/UserMedia"
+import type { ChangeEvent } from "react"
+import type { BaseInputConfig, FileInputOptions } from "@/core/types"
+import { TextIconButton } from "@/core/components/buttons/Button"
+import { ButtonGroup } from "@/core/components/buttons/ButtonGroup"
+import { Box } from "@/core/components/containers/Box"
+import { Field } from "@/core/components/forms/Field"
+import { FileInput } from "@/core/components/forms/FileInput"
+import { Form } from "@/core/components/forms/Form"
+import { Spinner } from "@/core/components/loading/Spinner"
+import { useModal } from "@/core/components/modals/hooks/useModal"
+import { PaperModal } from "@/core/components/modals/PaperModal"
+import { validateImage } from "@/lib/zod/validations/media"
+import useMutateImage from "@/services/images/useMutateImage"
+import { Text } from "@/core/components/typography/Text"
+import { getAuthSession } from "@/lib/session/session"
+import { userImagesQueryOpts } from "@/services/images/imageQueries"
 
 const fileOpts: FileInputOptions = {
   key: 0,
-  label: 'File',
-  name: 'file',
-  type: 'file',
-  file: '',
+  label: "File",
+  name: "file",
+  type: "file",
+  file: "",
   onChange: undefined,
 }
 const configs: Array<BaseInputConfig> = [
   {
     id: 1,
-    name: 'title',
-    type: 'text',
+    name: "title",
+    type: "text",
   },
   {
     id: 2,
-    name: 'description',
-    type: 'textarea',
+    name: "description",
+    type: "textarea",
     rows: 6,
   },
 ]
 
-export const Route = createFileRoute('/content/images')({
+export const Route = createFileRoute("/content/images")({
+  beforeLoad: async () => {
+    const auth = await getAuthSession()
+    if (!auth) {
+      throw redirect({ to: "/auth/login" })
+    }
+    return { auth }
+  },
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(userImagesQueryOpts())
+  },
   component: RouteComponent,
 })
 
@@ -51,26 +63,40 @@ function RouteComponent() {
       setFilename(event.target.files[0].name)
     }
   }
+  const ctx = Route.useRouteContext()
+  const { auth } = ctx
 
   const {
-    images,
+    data: images,
     status: queryStatus,
     error: queryError,
-  } = useFetchImagesQuery()
+  } = useQuery(userImagesQueryOpts())
 
   const {
     error: mutateError,
     uploadImage,
     deleteImage,
     updateImage,
-  } = useMutateImage(user_id)
+  } = useMutateImage(auth.user_id)
   const { uploadFn, status: uploadStatus, vars } = uploadImage
   const { updateFn, status: updateStatus } = updateImage
   const { deleteFn, status: deleteStatus } = deleteImage
 
-  const size = 'md'
+  const size = "md"
 
-  if (queryError && queryStatus === 'error') {
+  if (queryStatus === "pending") {
+    return (
+      <Box
+        flow='col'
+        justify='center'
+        align='center'
+      >
+        <Spinner size='3xl' />
+      </Box>
+    )
+  }
+
+  if (queryError) {
     return (
       <div>
         Error {queryError.status}: {mutateError?.message}
@@ -78,7 +104,7 @@ function RouteComponent() {
     )
   }
 
-  if (mutateError && uploadStatus === 'error') {
+  if (mutateError && uploadStatus === "error") {
     return (
       <div>
         <Text align='center'>
@@ -91,9 +117,9 @@ function RouteComponent() {
   return (
     <>
       <PaperModal
-        isOpen={isOpen || uploadStatus === 'pending'}
+        isOpen={isOpen || uploadStatus === "pending"}
         onClickAway={() => {
-          if (uploadStatus === 'pending') {
+          if (uploadStatus === "pending") {
             return
           }
           closeModal()
@@ -101,22 +127,22 @@ function RouteComponent() {
       >
         <Form
           action={(formData) => {
-            const file = formData.get('file') as File
-            const check = validateImage(file, 'file')
+            const file = formData.get("file") as File
+            const check = validateImage(file, "file")
             if (!check.ok) {
               console.log(check.errors?.toString())
               return
             }
             if (filename) {
-              formData.set('filename', filename)
-              uploadFn(formData)
+              formData.set("filename", filename)
+              uploadFn({ data: formData })
             } else {
-              console.error('Missing file...')
+              console.error("Missing file...")
               return
             }
           }}
-          isLoading={uploadStatus === 'pending'}
-          config={{ title: 'Upload Content' }}
+          isLoading={uploadStatus === "pending"}
+          config={{ title: "Upload Content" }}
         >
           <FileInput config={fileOpts} />
           {configs.map((config) => (
@@ -129,22 +155,20 @@ function RouteComponent() {
       </PaperModal>
       <Box flow='col'>
         <Box flow='row'>
-          {queryStatus === 'success' ?
-            images?.map((image) =>
-              image.config.config?.[size] ?
-                <UserImage
-                  key={image.id}
-                  image={image}
-                  error={mutateError}
-                  status={{ update: updateStatus, delete: deleteStatus }}
-                  handleUpdate={updateFn}
-                  handleDelete={deleteFn}
-                  config={image.config.config[size]}
-                />
-              : null,
-            )
-          : null}
-          {vars && uploadStatus === 'success' ?
+          {images.map((image) =>
+            image.details.varients?.[size] ?
+              <UserMedia
+                key={image.id}
+                media={image}
+                error={mutateError}
+                status={{ update: updateStatus, delete: deleteStatus }}
+                handleUpdate={updateFn}
+                handleDelete={deleteFn}
+                config={image.details.varients[size]}
+              />
+            : null,
+          )}
+          {vars && uploadStatus === "success" ?
             <Spinner />
           : null}
         </Box>

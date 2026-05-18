@@ -1,74 +1,69 @@
 import { useMutation } from '@tanstack/react-query'
-import { useServerFn } from '@tanstack/react-start'
-import { redirect } from '@tanstack/react-router'
-import { authenticateUser, deauthenticateUser, registerUser } from './service'
-import type { LoginRequestPayload, RegisterRequestPayload } from './types'
+import { redirect, useNavigate } from '@tanstack/react-router'
+import { postFn } from '../util/api'
 import type { APIError } from '@/lib/errors/server-errors'
 import type { AuthModel } from '@/models/auth'
-import { useServiceError } from '@/lib/errors/useServiceError'
+import { setSessionUser } from '@/lib/session/session'
 
 export default function useAuthService() {
-  const { handleServiceError } = useServiceError()
-  const register = useServerFn(registerUser)
-  const login = useServerFn(authenticateUser)
-  const logout = useServerFn(deauthenticateUser)
+  // const { handleServiceError } = useServiceError()
+  const registerKey: ReadonlyArray<string> = ['public', 'register']
+  const loginKey: ReadonlyArray<string> = ['public', 'login']
+  const logoutKey: ReadonlyArray<string> = ['public', 'logout']
+  const loginNav = useNavigate({ from: '/auth/login' })
+  const registerNav = useNavigate({ from: '/auth/register' })
 
   const {
     status: registerStatus,
     error: registerErr,
     mutate: registerFn,
-  } = useMutation<AuthModel, APIError, FormData>({
+  } = useMutation<AuthModel, APIError, { data: FormData }>({
     onSuccess: () => {
       throw redirect({ to: '/content/images' })
     },
     onError: (err) => {
       console.error(err)
-      handleServiceError(err)
+      // handleServiceError(err)
       return err
     },
-    mutationFn: async (formData) => {
-      const payload = Object.fromEntries(formData) as RegisterRequestPayload
-      return register({ data: payload })
-    },
+    mutationKey: registerKey,
+    mutationFn: async ({ data }) =>
+      await postFn({ mutationKey: registerKey, data }),
   })
 
   const {
     status: loginStatus,
     error: loginErr,
     mutate: loginFn,
-  } = useMutation<AuthModel, APIError, FormData>({
-    onSuccess: () => {
-      throw redirect({ to: '/content/images' })
+  } = useMutation<AuthModel, APIError, { data: FormData }>({
+    onSuccess: async (data) => {
+      await setSessionUser({ data })
+      await loginNav({ to: '/content/images', reloadDocument: true })
     },
     onError: (err) => {
       console.error(err)
-      handleServiceError(err)
       return err
     },
-    mutationFn: async (formData) => {
-      const payload = Object.fromEntries(formData) as LoginRequestPayload
-      console.log(payload)
-      return await login({ data: payload })
-    },
+    mutationKey: loginKey,
+    mutationFn: async ({ data }) =>
+      await postFn({ mutationKey: loginKey, data }),
   })
 
   const {
     status: logoutStatus,
     error: logoutErr,
     mutate: logoutFn,
-  } = useMutation<string, APIError>({
+  } = useMutation<void, APIError, undefined>({
     onSuccess: () => {
-      throw redirect({ to: '/' })
+      throw redirect({ to: '/', reloadDocument: true })
     },
     onError: (err) => {
       console.error(err)
-      handleServiceError(err)
+      // handleServiceError(err)
       return err
     },
-    mutationFn: async () => {
-      const { id } = await logout()
-      return id
-    },
+    mutationKey: logoutKey,
+    mutationFn: async () => await postFn({ mutationKey: logoutKey }),
   })
 
   return {

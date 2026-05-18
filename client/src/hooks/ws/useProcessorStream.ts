@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import type { ClientWsMessage, ServerEvents } from '@/types/contracts'
-import { Endpoint } from '@/lib/axios/Endpoint'
-import { WEBSOCKET_URL } from '@/types/constants'
-import { BackendEndpoints } from '@/types/contracts'
+import { useEffect, useRef, useState } from "react"
+import type { ClientWsMessage, ServerEvents } from "@/types/contracts"
+import { BackendEndpoints } from "@/types/contracts"
 
-interface useProcessorStreamProps {
+interface useImgProcessorStreamProps {
   userID?: string
 }
 
-export const useProcessorStream = ({ userID }: useProcessorStreamProps) => {
+export const useImgProcessorStream = ({
+  userID,
+}: useImgProcessorStreamProps) => {
   const [processorStatus, setProcessorStatus] = useState<ServerEvents | null>(
     null,
   )
@@ -22,10 +22,8 @@ export const useProcessorStream = ({ userID }: useProcessorStreamProps) => {
     let ws: WebSocket
 
     function connect() {
-      const ep = new Endpoint(BackendEndpoints.WS_PROCESS_IMAGE)
-      const [url] = ep.getURL()
       ws = new WebSocket(
-        `${WEBSOCKET_URL}${url}?userID=${userID}&type=processor`,
+        `ws://localhost:8081/ws/v1${BackendEndpoints.WS_PROCESS_IMAGE}?userID=${userID}&type=processor`,
       )
 
       ws.onopen = () => {}
@@ -37,7 +35,7 @@ export const useProcessorStream = ({ userID }: useProcessorStreamProps) => {
           alert("Connection expired or doesn't exist...")
           return
         }
-        console.log('WebSocket closed')
+        console.log("WebSocket closed")
         if (shouldReconnect && retries < 5) {
           retries += 1
           setTimeout(connect, 500 * retries) // simple back-off
@@ -45,15 +43,15 @@ export const useProcessorStream = ({ userID }: useProcessorStreamProps) => {
       }
 
       ws.onerror = (event) => {
-        setError('WebSocket error occurred')
-        console.error('WebSocket error:', event)
+        setError("WebSocket error occurred")
+        console.error("WebSocket error:", event)
       }
       wsRef.current = ws
     }
     connect()
 
     return () => {
-      console.log('Closing WebSocket')
+      console.log("Closing WebSocket")
       if (ws.readyState === WebSocket.OPEN) {
         ws.close()
         shouldReconnect = false
@@ -65,7 +63,7 @@ export const useProcessorStream = ({ userID }: useProcessorStreamProps) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(message))
     } else {
-      setError('WebSocket is not connected')
+      setError("WebSocket is not connected")
     }
   }
 

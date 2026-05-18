@@ -31,7 +31,7 @@ func (c *AvatarConsumer) Listen(ctx context.Context) error {
 		if err := json.Unmarshal(msg.Body, &message); err != nil {
 			return errors.New(errors.Decoding, err, "json.Unmarshal")
 		}
-		var payload messaging.ProcessorResponseData
+		var payload messaging.ImgProcessorResponseData
 		if err := json.Unmarshal(message.Data, &payload); err != nil {
 			return errors.New(errors.Decoding, err, "json.Unmarshal")
 		}
@@ -49,19 +49,10 @@ func (c *AvatarConsumer) Listen(ctx context.Context) error {
 	})
 }
 
-func (c *AvatarConsumer) handleProcessedAvatar(ctx context.Context, payload *messaging.ProcessorResponseData) error {
+func (c *AvatarConsumer) handleProcessedAvatar(ctx context.Context, payload *messaging.ImgProcessorResponseData) error {
 	req := domain.AvatarConfig{
-		OwnerID:    payload.OwnerID,
-		Filename:   payload.Filename,
-		IsPortrait: payload.IsPortrait,
-		Config:     make(map[string]*domain.Config, len(payload.Images)),
-	}
-	for size, c := range payload.Images {
-		req.Config[size] = &domain.Config{
-			Path: c.Path,
-			Alt:  c.Alt,
-			Res:  c.Res,
-		}
+		OwnerID: payload.OwnerID,
+		Details: payload.Details,
 	}
 
 	user, err := c.service.UpdateProcessedAvatar(ctx, &req)

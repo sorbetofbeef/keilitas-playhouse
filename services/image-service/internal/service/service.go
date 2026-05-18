@@ -10,6 +10,7 @@ import (
 	"github.com/sorbetofbeef/keilitas-playhouse/services/image-service/internal/domain"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/cloud"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/errors"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/types"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
@@ -30,9 +31,9 @@ func (s *service) CreateImage(ctx context.Context, req *domain.CreateImageReques
 		OwnerID:     req.OwnerID,
 		Title:       req.Title,
 		Description: req.Description,
-		ImageConfig: &domain.ImageConfig{
-			IsPortrait: req.ImageConfig.IsPortrait,
-			Filename:   req.ImageConfig.Filename,
+		Details: &types.Details{
+			IsPortrait: req.Details.IsPortrait,
+			Filename:   req.Details.Filename,
 		},
 		CreatedAt: bson.NewDateTimeFromTime(time.Now()),
 		UpdatedAt: bson.NewDateTimeFromTime(time.Now()),
@@ -42,14 +43,14 @@ func (s *service) CreateImage(ctx context.Context, req *domain.CreateImageReques
 	if err != nil {
 		return nil, errors.New(errors.Database, err, "failed to create image")
 	}
-	filename := image.ImageConfig.Filename
-	format, err := imaging.FormatFromFilename(image.ImageConfig.Filename)
+	filename := image.Details.Filename
+	format, err := imaging.FormatFromFilename(image.Details.Filename)
 	if err != nil {
 		return nil, err
 	}
-	url := s.cloud.SignImageUploadURL(ctx, image.OwnerID, filename, "images", format.String())
+	url := s.cloud.SignMediaUploadURL(ctx, image.OwnerID, filename, format.String(), cloud.IMAGE)
 	if url == "" {
-		return nil, errors.New(errors.API, nil, "s.cloud.SignImageUploadURL")
+		return nil, errors.New(errors.API, nil, "s.cloud.SignMediaUploadURL")
 	}
 
 	imageRes := domain.CreateImageResponse{
@@ -103,8 +104,8 @@ func (s *service) DeleteImage(ctx context.Context, id bson.ObjectID) (*domain.De
 	if err != nil {
 		return nil, errors.New(errors.Database, err, "s.repo.DeleteImage", "failed to delete image")
 	}
-	for _, detail := range image.ImageConfig.Config {
-		so := s.cloud.Bucket.Object(detail.Path)
+	for _, varient := range image.Details.Varients {
+		so := s.cloud.Bucket.Object(varient.Path)
 		if err := so.Delete(ctx); err != nil {
 			return nil, errors.New(errors.API, err, "so.Delete", "failed to delete cloud image")
 		}
@@ -117,8 +118,8 @@ func (s *service) DeleteImage(ctx context.Context, id bson.ObjectID) (*domain.De
 	}, nil
 }
 
-func (s *service) UpdateProcessedImage(ctx context.Context, config *domain.ImageConfig) (*domain.ImageModel, error) {
-	id, err := bson.ObjectIDFromHex(config.ID)
+func (s *service) UpdateProcessedImage(ctx context.Context, detail *domain.ImageConfig) (*domain.ImageModel, error) {
+	id, err := bson.ObjectIDFromHex(detail.ID)
 	if err != nil {
 		return nil, err
 	}
@@ -127,7 +128,7 @@ func (s *service) UpdateProcessedImage(ctx context.Context, config *domain.Image
 		return nil, err
 	}
 
-	image.ImageConfig = config
+	image.Details = detail.Details
 	image, err = s.repo.UpdateImage(ctx, image)
 	if err != nil {
 		return nil, err

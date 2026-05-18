@@ -1,5 +1,5 @@
 import { createContext, use } from 'react'
-import type { ToastContentType, ToastLevel, ToastModel } from './Toast.types'
+import type { ToastLevel, ToastModel } from './Toast.types'
 
 const initialContext = {
   addToast: (_level: ToastLevel, _message: string) => 0,

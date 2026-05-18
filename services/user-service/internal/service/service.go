@@ -88,7 +88,7 @@ func (s *service) UpdateUser(ctx context.Context, user *domain.UserModel) (*doma
 			return nil, errors.New(errors.Encoding, err, "imaging.FormatFromFilename")
 		}
 
-		url := s.cloud.SignImageUploadURL(ctx, user.ID.Hex(), user.AvatarConfig.Filename, "avatars", format.String())
+		url := s.cloud.SignMediaUploadURL(ctx, user.ID.Hex(), user.AvatarConfig.Filename, format.String(), cloud.AVATAR)
 		if url == "" {
 			return nil, errors.New(errors.API, err, "s.cloud.SignImageUploadURL")
 		}

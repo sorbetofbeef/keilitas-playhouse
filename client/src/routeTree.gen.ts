@@ -16,11 +16,18 @@ import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as ImagesIndexRouteImport } from './routes/images/index'
-import { Route as ImagesImage_idRouteImport } from './routes/images/$image_id'
+import { Route as ImagesIdRouteImport } from './routes/images/$id'
 import { Route as ContentVideosRouteImport } from './routes/content/videos'
 import { Route as ContentImagesRouteImport } from './routes/content/images'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as ApiV1PublicRegisterRouteImport } from './routes/api/v1/public/register'
+import { Route as ApiV1PublicLogoutRouteImport } from './routes/api/v1/public/logout'
+import { Route as ApiV1PublicLoginRouteImport } from './routes/api/v1/public/login'
+import { Route as ApiV1PublicImagesRouteImport } from './routes/api/v1/public/images'
+import { Route as ApiV1PrivateUserRouteImport } from './routes/api/v1/private/user'
+import { Route as ApiV1PrivateImagesRouteImport } from './routes/api/v1/private/images'
+import { Route as ApiV1PublicImagesIdRouteImport } from './routes/api/v1/public/images.$id'
 
 const ProfileRouteRoute = ProfileRouteRouteImport.update({
   id: '/profile',
@@ -57,9 +64,9 @@ const ImagesIndexRoute = ImagesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ImagesRouteRoute,
 } as any)
-const ImagesImage_idRoute = ImagesImage_idRouteImport.update({
-  id: '/$image_id',
-  path: '/$image_id',
+const ImagesIdRoute = ImagesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
   getParentRoute: () => ImagesRouteRoute,
 } as any)
 const ContentVideosRoute = ContentVideosRouteImport.update({
@@ -82,6 +89,41 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const ApiV1PublicRegisterRoute = ApiV1PublicRegisterRouteImport.update({
+  id: '/api/v1/public/register',
+  path: '/api/v1/public/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PublicLogoutRoute = ApiV1PublicLogoutRouteImport.update({
+  id: '/api/v1/public/logout',
+  path: '/api/v1/public/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PublicLoginRoute = ApiV1PublicLoginRouteImport.update({
+  id: '/api/v1/public/login',
+  path: '/api/v1/public/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PublicImagesRoute = ApiV1PublicImagesRouteImport.update({
+  id: '/api/v1/public/images',
+  path: '/api/v1/public/images',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PrivateUserRoute = ApiV1PrivateUserRouteImport.update({
+  id: '/api/v1/private/user',
+  path: '/api/v1/private/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PrivateImagesRoute = ApiV1PrivateImagesRouteImport.update({
+  id: '/api/v1/private/images',
+  path: '/api/v1/private/images',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PublicImagesIdRoute = ApiV1PublicImagesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiV1PublicImagesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -93,9 +135,16 @@ export interface FileRoutesByFullPath {
   '/auth/register': typeof AuthRegisterRoute
   '/content/images': typeof ContentImagesRoute
   '/content/videos': typeof ContentVideosRoute
-  '/images/$image_id': typeof ImagesImage_idRoute
+  '/images/$id': typeof ImagesIdRoute
   '/images/': typeof ImagesIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/api/v1/private/images': typeof ApiV1PrivateImagesRoute
+  '/api/v1/private/user': typeof ApiV1PrivateUserRoute
+  '/api/v1/public/images': typeof ApiV1PublicImagesRouteWithChildren
+  '/api/v1/public/login': typeof ApiV1PublicLoginRoute
+  '/api/v1/public/logout': typeof ApiV1PublicLogoutRoute
+  '/api/v1/public/register': typeof ApiV1PublicRegisterRoute
+  '/api/v1/public/images/$id': typeof ApiV1PublicImagesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -105,9 +154,16 @@ export interface FileRoutesByTo {
   '/auth/register': typeof AuthRegisterRoute
   '/content/images': typeof ContentImagesRoute
   '/content/videos': typeof ContentVideosRoute
-  '/images/$image_id': typeof ImagesImage_idRoute
+  '/images/$id': typeof ImagesIdRoute
   '/images': typeof ImagesIndexRoute
   '/profile': typeof ProfileIndexRoute
+  '/api/v1/private/images': typeof ApiV1PrivateImagesRoute
+  '/api/v1/private/user': typeof ApiV1PrivateUserRoute
+  '/api/v1/public/images': typeof ApiV1PublicImagesRouteWithChildren
+  '/api/v1/public/login': typeof ApiV1PublicLoginRoute
+  '/api/v1/public/logout': typeof ApiV1PublicLogoutRoute
+  '/api/v1/public/register': typeof ApiV1PublicRegisterRoute
+  '/api/v1/public/images/$id': typeof ApiV1PublicImagesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -120,9 +176,16 @@ export interface FileRoutesById {
   '/auth/register': typeof AuthRegisterRoute
   '/content/images': typeof ContentImagesRoute
   '/content/videos': typeof ContentVideosRoute
-  '/images/$image_id': typeof ImagesImage_idRoute
+  '/images/$id': typeof ImagesIdRoute
   '/images/': typeof ImagesIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/api/v1/private/images': typeof ApiV1PrivateImagesRoute
+  '/api/v1/private/user': typeof ApiV1PrivateUserRoute
+  '/api/v1/public/images': typeof ApiV1PublicImagesRouteWithChildren
+  '/api/v1/public/login': typeof ApiV1PublicLoginRoute
+  '/api/v1/public/logout': typeof ApiV1PublicLogoutRoute
+  '/api/v1/public/register': typeof ApiV1PublicRegisterRoute
+  '/api/v1/public/images/$id': typeof ApiV1PublicImagesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,9 +199,16 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/content/images'
     | '/content/videos'
-    | '/images/$image_id'
+    | '/images/$id'
     | '/images/'
     | '/profile/'
+    | '/api/v1/private/images'
+    | '/api/v1/private/user'
+    | '/api/v1/public/images'
+    | '/api/v1/public/login'
+    | '/api/v1/public/logout'
+    | '/api/v1/public/register'
+    | '/api/v1/public/images/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,9 +218,16 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/content/images'
     | '/content/videos'
-    | '/images/$image_id'
+    | '/images/$id'
     | '/images'
     | '/profile'
+    | '/api/v1/private/images'
+    | '/api/v1/private/user'
+    | '/api/v1/public/images'
+    | '/api/v1/public/login'
+    | '/api/v1/public/logout'
+    | '/api/v1/public/register'
+    | '/api/v1/public/images/$id'
   id:
     | '__root__'
     | '/'
@@ -162,9 +239,16 @@ export interface FileRouteTypes {
     | '/auth/register'
     | '/content/images'
     | '/content/videos'
-    | '/images/$image_id'
+    | '/images/$id'
     | '/images/'
     | '/profile/'
+    | '/api/v1/private/images'
+    | '/api/v1/private/user'
+    | '/api/v1/public/images'
+    | '/api/v1/public/login'
+    | '/api/v1/public/logout'
+    | '/api/v1/public/register'
+    | '/api/v1/public/images/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -173,6 +257,12 @@ export interface RootRouteChildren {
   ContentRouteRoute: typeof ContentRouteRouteWithChildren
   ImagesRouteRoute: typeof ImagesRouteRouteWithChildren
   ProfileRouteRoute: typeof ProfileRouteRouteWithChildren
+  ApiV1PrivateImagesRoute: typeof ApiV1PrivateImagesRoute
+  ApiV1PrivateUserRoute: typeof ApiV1PrivateUserRoute
+  ApiV1PublicImagesRoute: typeof ApiV1PublicImagesRouteWithChildren
+  ApiV1PublicLoginRoute: typeof ApiV1PublicLoginRoute
+  ApiV1PublicLogoutRoute: typeof ApiV1PublicLogoutRoute
+  ApiV1PublicRegisterRoute: typeof ApiV1PublicRegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -226,11 +316,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImagesIndexRouteImport
       parentRoute: typeof ImagesRouteRoute
     }
-    '/images/$image_id': {
-      id: '/images/$image_id'
-      path: '/$image_id'
-      fullPath: '/images/$image_id'
-      preLoaderRoute: typeof ImagesImage_idRouteImport
+    '/images/$id': {
+      id: '/images/$id'
+      path: '/$id'
+      fullPath: '/images/$id'
+      preLoaderRoute: typeof ImagesIdRouteImport
       parentRoute: typeof ImagesRouteRoute
     }
     '/content/videos': {
@@ -260,6 +350,55 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/login'
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRouteRoute
+    }
+    '/api/v1/public/register': {
+      id: '/api/v1/public/register'
+      path: '/api/v1/public/register'
+      fullPath: '/api/v1/public/register'
+      preLoaderRoute: typeof ApiV1PublicRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/public/logout': {
+      id: '/api/v1/public/logout'
+      path: '/api/v1/public/logout'
+      fullPath: '/api/v1/public/logout'
+      preLoaderRoute: typeof ApiV1PublicLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/public/login': {
+      id: '/api/v1/public/login'
+      path: '/api/v1/public/login'
+      fullPath: '/api/v1/public/login'
+      preLoaderRoute: typeof ApiV1PublicLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/public/images': {
+      id: '/api/v1/public/images'
+      path: '/api/v1/public/images'
+      fullPath: '/api/v1/public/images'
+      preLoaderRoute: typeof ApiV1PublicImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/private/user': {
+      id: '/api/v1/private/user'
+      path: '/api/v1/private/user'
+      fullPath: '/api/v1/private/user'
+      preLoaderRoute: typeof ApiV1PrivateUserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/private/images': {
+      id: '/api/v1/private/images'
+      path: '/api/v1/private/images'
+      fullPath: '/api/v1/private/images'
+      preLoaderRoute: typeof ApiV1PrivateImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/public/images/$id': {
+      id: '/api/v1/public/images/$id'
+      path: '/$id'
+      fullPath: '/api/v1/public/images/$id'
+      preLoaderRoute: typeof ApiV1PublicImagesIdRouteImport
+      parentRoute: typeof ApiV1PublicImagesRoute
     }
   }
 }
@@ -293,12 +432,12 @@ const ContentRouteRouteWithChildren = ContentRouteRoute._addFileChildren(
 )
 
 interface ImagesRouteRouteChildren {
-  ImagesImage_idRoute: typeof ImagesImage_idRoute
+  ImagesIdRoute: typeof ImagesIdRoute
   ImagesIndexRoute: typeof ImagesIndexRoute
 }
 
 const ImagesRouteRouteChildren: ImagesRouteRouteChildren = {
-  ImagesImage_idRoute: ImagesImage_idRoute,
+  ImagesIdRoute: ImagesIdRoute,
   ImagesIndexRoute: ImagesIndexRoute,
 }
 
@@ -318,12 +457,29 @@ const ProfileRouteRouteWithChildren = ProfileRouteRoute._addFileChildren(
   ProfileRouteRouteChildren,
 )
 
+interface ApiV1PublicImagesRouteChildren {
+  ApiV1PublicImagesIdRoute: typeof ApiV1PublicImagesIdRoute
+}
+
+const ApiV1PublicImagesRouteChildren: ApiV1PublicImagesRouteChildren = {
+  ApiV1PublicImagesIdRoute: ApiV1PublicImagesIdRoute,
+}
+
+const ApiV1PublicImagesRouteWithChildren =
+  ApiV1PublicImagesRoute._addFileChildren(ApiV1PublicImagesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   ContentRouteRoute: ContentRouteRouteWithChildren,
   ImagesRouteRoute: ImagesRouteRouteWithChildren,
   ProfileRouteRoute: ProfileRouteRouteWithChildren,
+  ApiV1PrivateImagesRoute: ApiV1PrivateImagesRoute,
+  ApiV1PrivateUserRoute: ApiV1PrivateUserRoute,
+  ApiV1PublicImagesRoute: ApiV1PublicImagesRouteWithChildren,
+  ApiV1PublicLoginRoute: ApiV1PublicLoginRoute,
+  ApiV1PublicLogoutRoute: ApiV1PublicLogoutRoute,
+  ApiV1PublicRegisterRoute: ApiV1PublicRegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

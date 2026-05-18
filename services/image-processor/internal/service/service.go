@@ -4,9 +4,9 @@ package service
 import (
 	"context"
 	"log"
-	"os"
 
 	"github.com/sorbetofbeef/keilitas-playhouse/services/image-processor/internal/domain"
+	"github.com/sorbetofbeef/keilitas-playhouse/services/image-processor/internal/infra/proc"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/cloud"
 	"github.com/sorbetofbeef/keilitas-playhouse/shared/errors"
 )
@@ -24,7 +24,7 @@ func NewService(cloud *cloud.Cloud) *service {
 func (s *service) ProcessImage(ctx context.Context, opts *domain.ImageOpts) (*domain.ImageModel, error) {
 	log.Printf("Processing image content: %s", opts.ID)
 	log.Printf("Owned by: %s", opts.OwnerID)
-	tmpImg, err := s.cloud.DownloadTmpImage(ctx, opts.OwnerID, "images", opts.Filename)
+	tmpImg, err := s.cloud.DownloadTmpMedia(ctx, opts.OwnerID, opts.Filename, cloud.IMAGE)
 	if err != nil {
 		return nil, errors.New(errors.Cloud, err, "s.cloud.DownloadTmpImage")
 	}
@@ -35,17 +35,27 @@ func (s *service) ProcessImage(ctx context.Context, opts *domain.ImageOpts) (*do
 		}
 	}()
 
-	imageModel, err := domain.ProcessImage(opts, tmpImg)
+	imgproc, err := proc.NewImgProc(tmpImg)
+	if err != nil {
+		return nil, errors.New(errors.Internal, err, "proc.NewImgProc")
+	}
+
+	imageModel, err := imgproc.ProcessImage(opts)
 	if err != nil {
 		return nil, errors.New(errors.API, err, "domain.ProcessImage")
 	}
 
 	for size := range imageModel.Images {
-		config, ok := imageModel.Images[size]
+		varient, ok := imageModel.Details.Varients[size]
 		if !ok {
 			return nil, errors.New(errors.NotFound, nil, "imageModel.Images")
 		}
-		if err := s.cloud.UploadImage(ctx, config.Path, config.InMem); err != nil {
+
+		image, ok := imageModel.Images[size]
+		if !ok {
+			return nil, errors.New(errors.NotFound, nil, "imageModel.Images")
+		}
+		if err := s.cloud.UploadImage(ctx, varient.Path, image); err != nil {
 			return nil, errors.New(errors.Cloud, err, "s.cloud.UploadImage")
 		}
 	}
@@ -54,7 +64,7 @@ func (s *service) ProcessImage(ctx context.Context, opts *domain.ImageOpts) (*do
 
 func (s *service) ProcessAvatar(ctx context.Context, opts *domain.AvatarOpts) (*domain.ImageModel, error) {
 	log.Printf("imageOpts: %s", opts.OwnerID)
-	tmpAvatar, err := s.cloud.DownloadTmpImage(ctx, opts.OwnerID, "avatars", opts.Filename)
+	tmpAvatar, err := s.cloud.DownloadTmpMedia(ctx, opts.OwnerID, opts.Filename, cloud.AVATAR)
 	if err != nil {
 		return nil, errors.New(errors.Cloud, err, "s.cloud.DownloadTmpImage")
 	}
@@ -65,17 +75,19 @@ func (s *service) ProcessAvatar(ctx context.Context, opts *domain.AvatarOpts) (*
 		}
 	}()
 
-	avatarModel, err := domain.ProcessAvatar(opts, tmpAvatar)
+	imgProc, err := proc.NewImgProc(tmpAvatar)
+
+	avatarModel, err := imgProc.ProcessAvatar(opts)
 	if err != nil {
 		return nil, errors.New(errors.API, err, "domain.ProcessAvatar")
 	}
 
-	for size := range avatarModel.Images {
-		config, ok := avatarModel.Images[size]
+	for size, image := range avatarModel.Images {
+		config, ok := avatarModel.Details.Varients[size]
 		if !ok {
 			return nil, errors.New(errors.NotFound, nil, "avatarModel.Images")
 		}
-		if err := s.cloud.UploadImage(ctx, config.Path, config.InMem); err != nil {
+		if err := s.cloud.UploadImage(ctx, config.Path, image); err != nil {
 			return nil, errors.New(errors.Cloud, err, "s.cloud.UploadImage")
 		}
 	}
@@ -83,32 +95,26 @@ func (s *service) ProcessAvatar(ctx context.Context, opts *domain.AvatarOpts) (*
 }
 
 func (s *service) ProcessDefaultAvatar(ctx context.Context, opts *domain.AvatarOpts) (*domain.ImageModel, error) {
-	file, err := os.Open("./public/users/default/profile/avatar/default_avatar.jpg")
-	if err != nil {
-		return nil, errors.New(errors.Internal, err, "os.Open")
-	}
-	defer func() {
-		if err := file.Close(); err != nil {
-			log.Printf("ERROR: file.Close: %v", err)
-		}
-	}()
-
 	log.Printf("AvatarOpts\n")
 	log.Printf("  OwnerID: %s", opts.OwnerID)
 	log.Printf("  IsPortrait: %t", opts.IsPortrait)
 	log.Printf("  Filename: %s", "default_avatar.jpg")
 
-	imageModel, err := domain.ProcessDefaultAvatar(opts, file)
+	imgProc, err := proc.NewImgProcFromDefaultAvatar()
+	if err != nil {
+		return nil, errors.New(errors.Internal, err, "proc.NewImgProcFromDefaultAvatar")
+	}
+	imageModel, err := imgProc.ProcessDefaultAvatar(opts)
 	if err != nil {
 		return nil, errors.New(errors.API, err, "domain.ProcessAvatar")
 	}
 
-	for size := range imageModel.Images {
-		config, ok := imageModel.Images[size]
+	for size, image := range imageModel.Images {
+		config, ok := imageModel.Details.Varients[size]
 		if !ok {
 			return nil, errors.New(errors.NotFound, nil, "imageModel.Images")
 		}
-		if err := s.cloud.UploadImage(ctx, config.Path, config.InMem); err != nil {
+		if err := s.cloud.UploadImage(ctx, config.Path, image); err != nil {
 			return nil, errors.New(errors.Cloud, err, "s.cloud.UploadImage")
 		}
 	}

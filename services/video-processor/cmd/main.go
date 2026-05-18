@@ -1,0 +1,65 @@
+package main
+
+import (
+	"context"
+	"flag"
+	"log"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/sorbetofbeef/keilitas-playhouse/services/video-processor/internal/infra/events"
+	"github.com/sorbetofbeef/keilitas-playhouse/services/video-processor/internal/service"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/cloud"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/env"
+	"github.com/sorbetofbeef/keilitas-playhouse/shared/messaging"
+)
+
+const (
+	GRPCAddr = ":9096"
+)
+
+func main() {
+	flag.Parse()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	go func() {
+		sigCh := make(chan os.Signal, 1)
+		signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
+		<-sigCh
+		cancel()
+	}()
+
+	cloudClient, err := cloud.NewCloudStorageClient(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer cloudClient.Close()
+	svc := service.NewService(cloudClient)
+
+	// RabbitMQ connection
+	rabbitMqURI := env.GetString("RABBITMQ_URI", "amqp://guest:guest@rabbitmq:5672/")
+	rabbitmq, err := messaging.NewRabbitMQ(rabbitMqURI)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer func() {
+		if err := rabbitmq.Close(); err != nil {
+			log.Printf("error closing rabbitmq: %v", err)
+			return
+		}
+	}()
+
+	log.Println("Starting RabbitMQ connection")
+	// Processor consumer
+	processorConsumer := events.NewVideoProcessorConsumer(rabbitmq, svc)
+	go func() {
+		if err := processorConsumer.Listen(ctx); err != nil {
+			log.Fatalf("processor consumer failed to connect: %v", err)
+		}
+	}()
+
+	<-ctx.Done()
+	log.Printf("\nShutting down video processing service\n")
+}
