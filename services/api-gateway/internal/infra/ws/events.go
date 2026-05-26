@@ -46,7 +46,7 @@ func (ws *eventsConnMgr) EventsWebSocket(w http.ResponseWriter, r *http.Request,
 	log.Printf("Adding connection to manager: %s", userID)
 
 	// Initialize queue consumers
-	queues := []string{string(messaging.NotifyUsersEventResponseQueue)}
+	queues := []string{string(messaging.NotifyUserEventResponseQueue)}
 
 	for i := range queues {
 		consumer := messaging.NewQueueConsumer(mq, ws.conn, queues[i])

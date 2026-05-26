@@ -21,64 +21,7 @@ import type {
   TextButtonProps,
   TextIconButtonProps,
 } from "./Button.types"
-
-const text = {
-  transparent: "text-surface-text",
-  outline: "text-surface-text",
-  primary: "text-surface-text",
-  secondary: "text-surface-text",
-  success: "text-success-dark",
-  error: "text-error-dark",
-}
-
-const border = {
-  transparent: "ring-0",
-  outline: "ring-1 ring-neutral-dark",
-  primary: "ring-1 ring-primary",
-  secondary: "ring-1 ring-secondary",
-  success: "ring-1 ring-success",
-  error: "ring-1 ring-error",
-}
-
-const background = {
-  transparent: "bg-transparent text-surface-text",
-  outline: "from-surface to-surface-to",
-  primary: "from-surface to-on-primary",
-  secondary: "from-surface to-on-secondary",
-  success: "from-surface to-on-success",
-  error: "from-surface to-on-error",
-}
-
-const buttonShadow = {
-  inset: {
-    sx: { boxShadow: "inset 0 2px 4px rgb(0, 0, 0)" },
-    cx: "inset-shadow-sm inset-shadow-shadow/50",
-  },
-  outline: {
-    sx: { boxShadow: "inset 0 2px 4px rgb(0, 0, 0/.50)" },
-    cx: "shadow-md shadow-shadow/50",
-  },
-  primary: {
-    sx: { boxShadow: "inset 0 2px 4px rgb(0, 0, 0/.50)" },
-    cx: "shadow-md shadow-shadow/50",
-  },
-  secondary: {
-    sx: { boxShadow: "inset 0 2px 4px rgb(0, 0, 0/.50)" },
-    cx: "shadow-md shadow-shadow/50",
-  },
-  success: {
-    sx: { boxShadow: "inset 0 2px 4px rgb(0, 0, 0/.50)" },
-    cx: "shadow-md shadow-shadow/50",
-  },
-  error: {
-    sx: { boxShadow: "inset 0 2px 4px rgb(0, 0, 0/.50)" },
-    cx: "shadow-md shadow-shadow/50",
-  },
-  transparent: {
-    sx: { boxShadow: "" },
-    cx: "shadow-none",
-  },
-}
+import { setProps } from "@/core/lib/theme/theme"
 
 const buttonSize = {
   "3xl": "text-3xl py-3 px-7",
@@ -90,16 +33,6 @@ const buttonSize = {
   xs: "text-xs py-0.5 px-1",
   "2xs": "text-2xs py-0.5 px-0.5",
 }
-
-const strokeColors = {
-  transparent: "stroke-surface-text",
-  outline: "stroke-surface-text",
-  primary: "stroke-surface-text",
-  secondary: "stroke-surface-text",
-  success: "stroke-success-dark",
-  error: "stroke-success-dark",
-}
-
 const iconSizes = {
   "3xl": 36,
   "2xl": 32,
@@ -129,9 +62,9 @@ const icons = {
 }
 
 const BaseButton = ({
+  onClick,
   size,
   varient,
-  onClick,
   isLayout,
   formID,
   type,
@@ -141,15 +74,19 @@ const BaseButton = ({
   whileHover,
   ...rest
 }: Partial<ButtonProps>) => {
-  const visualClasses = `${background[varient ?? "primary"]} ${border[varient ?? "primary"]} ${text[varient ?? "primary"]}`
-  const whileTapShadowStyle =
-    varient === "transparent"
-      ? {
-          ...buttonShadow.transparent.sx,
-        }
-      : {
-          ...buttonShadow.inset.sx,
-        }
+  const { sx, cx } = setProps({
+    bg: varient ?? "primary",
+    fg: varient ?? "primary",
+    border: "ring",
+    shadow: varient ?? "primary",
+    shape: "rounded",
+    className: rest.className,
+    styles: rest.sx,
+  })
+
+  const whileTapShadowStyle = {
+    boxShadow: sx.boxShadow ? sx.boxShadow : "",
+  }
 
   return (
     <motion.button
@@ -159,28 +96,25 @@ const BaseButton = ({
       onSubmit={type === "submit" ? onClick : undefined}
       form={formID}
       whileTap={
-        animate
-          ? {
-              ...whileTapShadowStyle,
-              scale: 1,
-              transition: { type: "spring", damping: 50, stiffness: 1000 },
-            }
-          : undefined
+        animate ?
+          {
+            ...whileTapShadowStyle,
+            scale: 1,
+            transition: { type: "spring", damping: 50, stiffness: 1000 },
+          }
+        : undefined
       }
       whileHover={
-        whileHover
-          ? {
-              scale: 1.1,
-              transition: { type: "spring", damping: 50, stiffness: 1000 },
-            }
-          : undefined
+        whileHover ?
+          {
+            scale: 1.1,
+            transition: { type: "spring", damping: 50, stiffness: 1000 },
+          }
+        : undefined
       }
       transition={{ type: "spring", damping: 50, stiffness: 1000 }}
-      style={{
-        borderRadius: "0.5rem",
-        border: "0px",
-      }}
-      className={`flex flex-row flex-nowrap items-center justify-around gap-x-2 flex-initial relative  font-semibold w-fit bg-radial-[at_25%_25%] to-75% ${visualClasses} ${buttonSize[size ?? "md"]} ${buttonShadow[varient ?? "outline"].cx}`}
+      style={{ borderRadius: sx.borderRadius }}
+      className={`flex flex-row flex-nowrap items-center justify-around gap-x-2 flex-initial relative font-semibold w-fit bg-radial-[at_25%_25%] to-75% ${cx} ${buttonSize[size ?? "md"]}`}
       type={type}
       disabled={isDisabled}
       {...rest}
@@ -192,7 +126,7 @@ const BaseButton = ({
 
 export const TextButton = ({
   size = "md",
-  varient = "outline",
+  varient = "primary",
   isLayout = false,
   type = "button",
   isDisabled = false,
@@ -226,7 +160,7 @@ export const TextButton = ({
 export const IconButton = ({
   icon = "close",
   size = "md",
-  varient = "outline",
+  varient = "primary",
   isLayout = false,
   type = "button",
   isDisabled = false,
@@ -236,7 +170,7 @@ export const IconButton = ({
   formID,
   ...rest
 }: Partial<IconButtonProps>) => {
-  const strokeColor = strokeColors[varient]
+  const { cx } = setProps({ stroke: varient })
   const iconSize = iconSizes[size]
   const Icon = icons[icon]
   const props = {
@@ -259,7 +193,7 @@ export const IconButton = ({
     >
       <Icon
         size={iconSize}
-        className={strokeColor}
+        className={cx}
       />
     </BaseButton>
   )
@@ -268,7 +202,7 @@ export const IconButton = ({
 export const TextIconButton = ({
   icon = "close",
   size = "md",
-  varient = "outline",
+  varient = "primary",
   isLayout = false,
   type = "button",
   isDisabled = false,
@@ -281,7 +215,7 @@ export const TextIconButton = ({
 }: Partial<TextIconButtonProps>) => {
   const Icon = icons[icon]
   const iconSize = iconSizes[size]
-  const strokeColor = strokeColors[varient]
+  const { cx } = setProps({ stroke: varient })
   const props = {
     icon,
     size,
@@ -302,7 +236,7 @@ export const TextIconButton = ({
     >
       <Icon
         size={iconSize}
-        className={strokeColor}
+        className={cx}
       />
       {children}
     </BaseButton>

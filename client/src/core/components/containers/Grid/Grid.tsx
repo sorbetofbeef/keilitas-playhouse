@@ -1,9 +1,9 @@
 import { createContext, use } from "react"
-import type { GridProps, Spacing } from "../../../types"
+import type { GridProps, SpacingValue } from "../../../types"
 import { useGrid } from "./useGrid"
 
 interface GridContext {
-  spacing: Spacing
+  spacing: SpacingValue
   sizes:
     | [string, string]
     | [string, string, string]

@@ -1,10 +1,10 @@
-import { TextButton } from '../buttons/Button'
-import { ButtonGroup } from '../buttons/ButtonGroup'
-import { Box } from '../containers/Box'
-import { Paper } from '../surfaces/Paper'
-import { Modal } from './Modal'
-import type React from 'react'
-import type { ModalProps } from './Modal.types'
+import { TextButton } from "../buttons/Button"
+import { ButtonGroup } from "../buttons/ButtonGroup"
+import { Box } from "../containers/Box"
+import { Paper } from "../surfaces/Paper"
+import { Modal } from "./Modal"
+import type React from "react"
+import type { ModalProps } from "./Modal.types"
 
 export interface DialogConfig {
   accept: {
@@ -22,7 +22,7 @@ interface ConfirmDialogProps extends ModalProps {
 }
 
 export function ConfirmDialogue<T>({
-  transition = 'slideUp',
+  transition = "slideUp",
   onClickAway,
   children,
   isOpen,
@@ -51,13 +51,17 @@ export function ConfirmDialogue<T>({
   }
 
   return (
-    <Modal isOpen={isOpen} onClickAway={onClickAway} transition={transition}>
-      <Paper size="fit">
-        <Box flow="col">
+    <Modal
+      isOpen={isOpen}
+      onClickAway={onClickAway}
+      transition={transition}
+    >
+      <Paper size='fit'>
+        <Box flow='col'>
           {children}
           <ButtonGroup>
             <TextButton
-              varient="primary"
+              varient='success'
               onClick={(event: React.SyntheticEvent<Element, Event>) => {
                 onSubmit(event)
               }}
@@ -65,7 +69,7 @@ export function ConfirmDialogue<T>({
               {config.accept.text}
             </TextButton>
             <TextButton
-              varient="secondary"
+              varient='error'
               onClick={(event: React.SyntheticEvent<Element, Event>) => {
                 onReset(event)
               }}

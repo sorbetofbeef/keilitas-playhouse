@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
-import setTheme from "@/core/lib/theme/setTheme"
-import translateTheme from "@/core/lib/theme/translateTheme"
-import type { ContainerTheme, WrapperTheme } from "@/core/lib/theme/types"
+import setTheme from "@/core/lib/theme.old/setTheme"
+import translateTheme from "@/core/lib/theme.old/translateTheme"
+import type { ContainerTheme, WrapperTheme } from "@/core/lib/theme.old/types"
 
 interface BoxProps {
   children: ReactNode

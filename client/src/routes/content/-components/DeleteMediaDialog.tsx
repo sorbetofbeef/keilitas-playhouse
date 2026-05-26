@@ -30,17 +30,17 @@ export const DeleteMediaDialog = (props: {
     >
       <Box
         flow='col'
-        spacing={8}
+        spacing={{ gapX: 8, gapY: 8 }}
       >
         <SubHeading
           size='lg'
-          decoration={["bd"]}
+          decorations={["bd"]}
         >
           Are you sure?
         </SubHeading>
         <Box
           flow='col'
-          spacing={8}
+          spacing={{ gapX: 8, gapY: 8 }}
         >
           <ButtonGroup flow='row'>
             <TextButton

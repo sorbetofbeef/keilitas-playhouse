@@ -1,11 +1,12 @@
 import type { HeadingProps } from "./Heading.types"
+import { setProps } from "@/core/lib/theme/theme"
 
 export const SubHeading = ({
   children,
   align = "center",
   size = "md",
   varient = "primary",
-  decoration = ["it"],
+  decorations = ["it"],
   className,
 }: Partial<HeadingProps>) => {
   const headingSize = {
@@ -19,47 +20,12 @@ export const SubHeading = ({
     "2xs": "text-sm",
   }[size]
 
-  const alignment = {
-    start: "text-start",
-    center: "text-center",
-    end: "text-end",
-    stretch: "text-center",
-  }[align]
+  const { cx } = setProps({
+    textAlign: align,
+    fg: varient,
+    decorations,
+    className,
+  })
 
-  const colorScheme = {
-    transparent: "text-fg decoration-primary",
-    outline: "text-fg decoration-neutral-dark",
-    primary: "text-fg decoration-primary",
-    secondary: "text-fg decoration-secondary",
-    error: "text-error-fg decoration-error",
-    success: "text-success-fg decoration-success",
-    overlay: "text-fg-light decoration-neutral",
-  }[varient]
-
-  const textDecoration = {
-    it: "italic",
-    ul: "underline",
-    ol: "overline",
-    st: "strikethrough",
-    bl: "",
-    eb: "",
-    bd: "",
-    sb: "",
-  }
-
-  const dClass = []
-
-  for (const decor of decoration) {
-    dClass.push(textDecoration[decor])
-  }
-
-  const decorationClasses = dClass.length > 1 ? dClass.join(" ") : dClass[0]
-
-  return (
-    <p
-      className={`font-semibold ${decorationClasses} ${colorScheme} ${headingSize} ${alignment} ${className ?? ""}`}
-    >
-      {children}
-    </p>
-  )
+  return <p className={`font-semibold ${headingSize} ${cx}`}>{children}</p>
 }

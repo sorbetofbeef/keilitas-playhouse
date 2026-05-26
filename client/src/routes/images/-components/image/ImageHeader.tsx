@@ -1,5 +1,5 @@
 import { Box } from "@/core/components/containers/Box"
-import { TextBackdrop } from "@/core/components/overlays/TextBackdrop"
+import { TextBackdrop } from "@/core/components/overlays/TextOverlay/TextBackdrop"
 import { Heading } from "@/core/components/typography/Heading"
 
 interface ImageHeaderProps {
@@ -8,13 +8,16 @@ interface ImageHeaderProps {
 
 export const ImageHeader = ({ title }: ImageHeaderProps) => {
   return (
-    <Box position={{ relative: { top: 0 } }}>
+    <Box
+      position='relative'
+      placement={{ top: 0 }}
+    >
       <TextBackdrop>
         <Heading
           varient='overlay'
           size='lg'
           tag='h1'
-          decoration={["bd"]}
+          decorations={["bd"]}
         >
           {title}
         </Heading>

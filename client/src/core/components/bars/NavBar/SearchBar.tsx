@@ -1,12 +1,12 @@
 import { Search, X } from "lucide-react"
 import { motion } from "motion/react"
-import type { FocusEvent } from "react"
 import { useId, useState } from "react"
-import type { BaseInputConfig } from "../../../types"
 import { Form } from "../../forms/Form"
-import type { FormConfig } from "../../forms/Form.types"
 import { useInput } from "../../forms/hooks/useInput"
 import { TextInput } from "../../forms/TextInput"
+import type { FormConfig } from "../../forms/Form.types"
+import type { BaseInputConfig } from "../../../types"
+import type { FocusEvent } from "react"
 
 const formConfig: FormConfig = {
   formID: "",
@@ -21,7 +21,7 @@ const formConfig: FormConfig = {
 export const SearchBar = (props: { config: BaseInputConfig }) => {
   const { config } = props
   const { opts, inputRef } = useInput<HTMLInputElement>(config)
-  const [focused, setFocused] = useState(!!inputRef.current?.value)
+  const [focused, setFocused] = useState(false)
 
   // const navContext = useNavContext()
   // const { handleSearch } = navContext!
@@ -46,13 +46,13 @@ export const SearchBar = (props: { config: BaseInputConfig }) => {
       className={`relative min-h-0 max-h-5 flex flex-col justify-start items-stretch`}
     >
       <motion.label
-        animate={{ left: focused ? -25 : 0 }}
+        animate={{ left: !focused ? 0 : -25 }}
         className='absolute'
         htmlFor={opts.id}
       >
         <Search
           size={20}
-          className={`${focused ? "stroke-primary" : "stroke-surface-text/70"}`}
+          className={`${!focused ? "stroke-fg/70" : "stroke-brand"}`}
         />
       </motion.label>
       <Form

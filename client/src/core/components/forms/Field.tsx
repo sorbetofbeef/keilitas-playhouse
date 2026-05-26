@@ -1,36 +1,36 @@
-import type { RefObject } from "react"
-import type { FieldProps } from "./Form.types"
 import { useInput } from "./hooks/useInput"
 import { Label } from "./Label"
 import { TextAreaInput } from "./TextAreaInput"
 import { TextInput } from "./TextInput"
+import type { FieldProps } from "./Form.types"
+import type { RefObject } from "react"
+import { setProps } from "@/core/lib/theme/theme"
 
 export const Field = <T extends HTMLInputElement | HTMLTextAreaElement>({
   config,
   flow = "col",
+  justify = "evenly",
+  align = "stretch",
   className,
 }: FieldProps) => {
-  const fieldFlow = {
-    col: "sm:flex-col sm:justify-evenly sm:items-stretch",
-    row: "sm:flex-row sm:flex-wrap sm:justify-evenly sm:items-stretch",
-  }[flow]
+  const { cx } = setProps({ justify, flow, align, className })
 
   const { opts, inputRef, labelRef } = useInput<T>(config)
 
   return (
     <div
       key={opts.key}
-      className={`relative w-full flex flex-col flex-1 justify-start items-stretch ${fieldFlow} ${className ?? ""}`}
+      className={`relative w-full flex flex-col flex-1 justify-start items-stretch ${cx}`}
     >
-      {opts.label ? (
+      {opts.label ?
         <Label
           id={opts.id}
           ref={labelRef}
         >
           {opts.label}
         </Label>
-      ) : null}
-      {opts.isTextArea ? (
+      : null}
+      {opts.isTextArea ?
         <TextAreaInput
           ref={inputRef as RefObject<HTMLTextAreaElement>}
           flow={flow}
@@ -40,8 +40,7 @@ export const Field = <T extends HTMLInputElement | HTMLTextAreaElement>({
           onBlur={opts.onFocus<HTMLTextAreaElement>}
           config={opts}
         />
-      ) : (
-        <TextInput
+      : <TextInput
           ref={inputRef as RefObject<HTMLInputElement>}
           flow={flow}
           className=''
@@ -50,8 +49,8 @@ export const Field = <T extends HTMLInputElement | HTMLTextAreaElement>({
           onBlur={opts.onFocus<HTMLInputElement>}
           config={opts}
         />
-      )}
-      <p className='absolute top-0 left-5 text-error-text'>{opts.errorText}</p>
+      }
+      <p className='absolute top-0 left-5 text-error'>{opts.errorText}</p>
     </div>
   )
 }

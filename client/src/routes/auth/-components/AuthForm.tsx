@@ -1,10 +1,10 @@
-import type { MutationStatus } from '@tanstack/react-query'
-import type { FormConfig } from '@/core/components/forms/Form.types'
-import type { BaseInputConfig } from '@/core/types'
-import { Box } from '@/core/components/containers/Box'
-import { Field } from '@/core/components/forms/Field'
-import { Form } from '@/core/components/forms/Form'
-import { Paper } from '@/core/components/surfaces/Paper'
+import type { MutationStatus } from "@tanstack/react-query"
+import type { FormConfig } from "@/core/components/forms/Form.types"
+import type { BaseInputConfig } from "@/core/types"
+import { Box } from "@/core/components/containers/Box"
+import { Field } from "@/core/components/forms/Field"
+import { Form } from "@/core/components/forms/Form"
+import { Paper } from "@/core/components/surfaces/Paper"
 
 export function AuthForm(props: {
   action: (formData: FormData) => void | Promise<void>
@@ -17,14 +17,14 @@ export function AuthForm(props: {
   return (
     <Paper
       size='xs'
-      varient='outline'
+      varient='primary'
     >
       <Box flow='col'>
         <Form
           flow='row'
           config={formConfig}
           action={action}
-          isLoading={status === 'pending'}
+          isLoading={status === "pending"}
         >
           {inputConfig.map((config) => (
             <Field

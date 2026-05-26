@@ -1,24 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from "@tanstack/react-query"
+import { Suspense } from "react"
+import { Preview } from "./-components/video/Preview"
 import type { SectionHeader } from "@/core/components/surfaces/Section.types"
-import type { ImageModel } from "@/models/image"
+import type { VideoModel } from "@/models/video"
 import { Box } from "@/core/components/containers/Box"
 import { Jumbotron } from "@/core/components/images/Jumbotron"
 import { Spinner } from "@/core/components/loading/Spinner"
-import { ImageTitleCard } from "@/core/components/surfaces/Card"
 import { Section } from "@/core/components/surfaces/Section"
-import { allImagesQueryOpts } from "@/services/images/imageQueries"
+import { allVideosQueryOpts } from "@/services/videos/videoQueries"
+
+// const getCard = createServerFn({ method: "GET" }).handler(async () => {
+//   const src = await createCompositeComponent(
+//     ({ children }: { children?: ReactNode }) => (
+//       <div>
+//         <h2>Server Rendered Header</h2>
+//         <div>{children}</div>
+//       </div>
+//     ),
+//   )
+//
+//   return src
+// })
 
 export const Route = createFileRoute("/")({
-  component: App,
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(allImagesQueryOpts())
+    return await context.queryClient.ensureQueryData(allVideosQueryOpts())
   },
+  component: Home,
 })
 
 function fillPage(props: {
-  featuredPosts: Array<ImageModel> | Array<never>
-  newPosts: Array<ImageModel> | Array<never>
+  featuredPosts: Array<VideoModel>
+  newPosts: Array<VideoModel>
 }) {
   const { featuredPosts, newPosts } = props
 
@@ -50,10 +64,10 @@ function fillPage(props: {
   return pageData
 }
 
-function App() {
-  const { data: images, status, error } = useQuery(allImagesQueryOpts())
+function Home() {
+  const { data: videos, status, error } = useSuspenseQuery(allVideosQueryOpts())
   const [featuredSection, newSection] = fillPage({
-    featuredPosts: [...(images ?? [])],
+    featuredPosts: [...videos],
     newPosts: [],
   })
 
@@ -62,42 +76,38 @@ function App() {
       <Jumbotron title="Keilita's Playhouse" />
       <Section
         size='xl'
-        varient='outline'
+        varient='primary'
         header={{ ...featuredSection.header }}
       >
+        <Box justify='center'></Box>
         <Box
           justify='between'
           align='center'
-          spacing={6}
+          spacing={{ gapX: 6, gapY: 6 }}
         >
-          {status === "pending" ?
-            <Spinner size='3xl' />
-          : null}
-          {featuredSection.posts.length > 0 && status === "success" ?
-            featuredSection.posts.map((image) => (
-              <ImageTitleCard
-                key={image.id}
-                size='sm'
-                isLink={true}
-                to={`/images/${image.id}`}
-                content={{
-                  title: image.title,
-                  subTitle: image.description,
-                  contentConfig: image.details.varients?.md,
-                }}
-              />
-            ))
-          : null}
+          <Suspense fallback={<Spinner size='3xl' />}>
+            {featuredSection.posts.length > 0 && status === "success" ?
+              featuredSection.posts.map((video) => (
+                <Preview
+                  is_portrait={video.details.is_portrait}
+                  key={video.id}
+                  title={video.title}
+                  id={video.id}
+                  config={video.previews[0].varients.thumbnail}
+                />
+              ))
+            : null}
+          </Suspense>
         </Box>
       </Section>
       <Section
         size='xl'
-        varient='outline'
+        varient='primary'
         header={{ ...newSection.header }}
       >
         <Box
           justify='between'
-          spacing={6}
+          spacing={{ gapX: 6, gapY: 6 }}
         ></Box>
       </Section>
     </Box>

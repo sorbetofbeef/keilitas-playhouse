@@ -1,17 +1,17 @@
-import { Paper } from '../surfaces/Paper'
-import { Modal } from './Modal'
-import type { BaseComponentProps, Sizes } from '../../types'
-import type { ModalProps } from './Modal.types'
+import { Paper } from "../surfaces/Paper"
+import { Modal } from "./Modal"
+import type { BaseComponentProps, Sizes } from "../../types"
+import type { ModalProps } from "./Modal.types"
 
-interface PaperModalProps extends ModalProps, Omit<BaseComponentProps, 'size'> {
-  size: Sizes | 'fit'
+interface PaperModalProps extends ModalProps, Omit<BaseComponentProps, "size"> {
+  size: Sizes | "fit"
 }
 
 export const PaperModal = ({
   onClickAway,
-  size = 'fit',
+  size = "fit",
   isOpen = false,
-  transition = 'slideUp',
+  transition = "slideUp",
   children,
 }: Partial<PaperModalProps>) => {
   const modalInit = {
@@ -24,7 +24,7 @@ export const PaperModal = ({
     <Modal {...modalInit}>
       <Paper
         size={size}
-        varient='outline'
+        varient='primary'
       >
         {children}
       </Paper>

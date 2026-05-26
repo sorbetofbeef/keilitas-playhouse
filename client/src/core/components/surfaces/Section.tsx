@@ -1,6 +1,6 @@
-import type { Align, Sizes, TextSizes } from "../../types"
 import { ContentBar } from "../bars/ContentBar"
 import { Heading } from "../typography/Heading"
+import type { Align, Sizes, TextSizes } from "../../types"
 import type { HeaderType, SectionHeader, SectionProps } from "./Section.types"
 
 const defaultHeader = {
@@ -36,6 +36,7 @@ const BannerHeading = (props: SectionHeader) => {
   return (
     <ContentBar
       title={text}
+      justify='start'
       align={align}
       size={titleSize[size] as TextSizes}
     />
@@ -80,21 +81,21 @@ export const Section = ({
   className,
   size = "xl",
   header = defaultHeader,
-  varient = "outline",
+  varient = "primary",
 }: Partial<SectionProps>) => {
   const colorScheme = {
-    outline:
-      "from-surface-from to-surface-to text-surface-text shadow-shadow/50 border-primary/50 border-2",
     primary:
-      "from-primary-from to-primary-to text-surface-text shadow-shadow/50 border-primary/50 border-0",
+      "from-from-primary to-to-primary text-fg shadow-shadow-primary/70 border-border-primary/70",
     secondary:
-      "from-secondary-from to-secondary-to text-surface-text shadow-shadow/50 border-secondary/50 border-0",
+      "from-secondary-from to-to-secondary text-fg-alt shadow-shadow-secondary/70 border-border-secondary/70",
+    brand:
+      "from-from-brand to-to-brand text-fg-brand shadow-shadow-brand/70 border-border-brand/70",
   }[varient]
 
   const shadowVariant = {
     raised: "shadow-lg",
     inset: "inset-shadow-sm inset-shadow-shadow/50",
-    flat: "drop-shadow-none shadow-none",
+    flat: "shadow-none",
   }["raised"]
 
   const sectionSize = {
@@ -105,7 +106,7 @@ export const Section = ({
     xs: "sm:max-w-5xl",
   }[size]
 
-  const cx = `rounded-md bg-linear-90 from-80% p-2 sm:p-4 ${sectionSize} ${colorScheme} ${shadowVariant} ${className}`
+  const cx = `rounded-md bg-linear-90 from-80% border-2 p-2 sm:p-4 ${sectionSize} ${colorScheme} ${shadowVariant} ${className}`
 
   if (header.type === "title") {
     return (

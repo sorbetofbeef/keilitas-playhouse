@@ -1,52 +1,33 @@
-import { useId } from 'react'
-import { IconButton, TextButton } from '../buttons/Button'
-import { ButtonGroup } from '../buttons/ButtonGroup'
-import { Heading } from '../typography/Heading'
-import { FieldSet } from './FieldSet'
-import type { FormConfig, FormProps } from './Form.types'
+import { useId } from "react"
+import { IconButton, TextButton } from "../buttons/Button"
+import { ButtonGroup } from "../buttons/ButtonGroup"
+import { Heading } from "../typography/Heading"
+import { FieldSet } from "./FieldSet"
+import type { FormConfig, FormProps } from "./Form.types"
+import { setProps } from "@/core/lib/theme/theme"
 
 const formConfig: FormConfig = {
-  title: '',
-  titleSize: 'lg',
+  title: "",
+  titleSize: "lg",
   buttonConfig: {
     submit: {
-      text: 'Submit',
-      loadingText: 'Submitting...',
-      varient: 'outline',
-      size: 'md',
+      text: "Submit",
+      loadingText: "Submitting...",
+      varient: "primary",
+      size: "md",
     },
     reset: {
-      text: 'Cancel',
-      varient: 'error',
-      size: 'md',
+      text: "Cancel",
+      varient: "error",
+      size: "md",
     },
   },
 }
-const formFlow = {
-  col: 'sm:flex-col ',
-  row: 'sm:flex-row sm:flex-wrap',
-}
-
-const justification = {
-  start: 'sm:justify-start',
-  center: 'sm:justify-center',
-  end: 'sm:justify-end',
-  between: 'sm:justify-between',
-  evenly: 'sm:justify-evenly',
-}
-
-const alignment = {
-  stretch: 'sm:items-stretch',
-  start: 'sm:items-start',
-  center: 'sm:items-center',
-  end: 'sm:items-end',
-}
-
 export const Form = ({
   children,
-  flow = 'col',
-  align = 'stretch',
-  justify = 'evenly',
+  flow = "col",
+  align = "stretch",
+  justify = "evenly",
   isLoading = false,
   config = formConfig,
   action,
@@ -66,13 +47,15 @@ export const Form = ({
     },
   }
 
+  const { cx } = setProps({ flow, align, justify })
+
   return (
     <form
       action={action}
       onReset={reset}
       id={opts.formID}
       // onSubmit={action}
-      className={`flex flex-col w-full flex-1 justify-evenly items-center gap-y-4 ${justification[justify]} ${alignment[align]} ${formFlow[flow]}`}
+      className={`flex flex-col w-full flex-1 justify-evenly items-center gap-y-4 ${cx}`}
     >
       {opts.title ?
         <Heading

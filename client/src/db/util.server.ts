@@ -1,6 +1,6 @@
-import type { AuthUser } from './types'
-import type { AuthModel } from '@/models/auth'
-import type { UserModel } from '@/models/user'
+import type { AuthUser } from "./types"
+import type { AuthModel } from "@/models/auth"
+import type { UserModel } from "@/models/user"
 
 interface UpdateAuth {
   user_id: string
@@ -10,8 +10,11 @@ interface UpdateAuth {
 
 function parseAuthModel<T extends AuthUser | Partial<UserModel>>(
   user: T,
-): AuthModel | UpdateAuth {
-  if ('user_id' in user) {
+): AuthModel | UpdateAuth | undefined {
+  if (typeof user !== "object") {
+    return
+  }
+  if ("user_id" in user) {
     const u = user as AuthUser
     const auth = {
       user_id: u.user_id,

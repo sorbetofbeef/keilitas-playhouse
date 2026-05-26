@@ -1,9 +1,10 @@
-import { eq } from 'drizzle-orm'
-import { authUsers } from './schemas.server'
-import { parseAuthModel } from './util.server'
-import { db } from './db.server'
-import type { AuthUser } from './types'
-import type { AuthModel } from '@/models/auth'
+import { eq } from "drizzle-orm"
+import { authUsers } from "./schemas.server"
+import { parseAuthModel } from "./util.server"
+import { db } from "./db.server"
+import type { AuthUser } from "./types"
+import type { AuthModel } from "@/models/auth"
+import { AuthorizationError } from "@/lib/errors/ErrorResponse"
 
 const setAuth = async (data: AuthModel) => {
   console.log(data)
@@ -68,6 +69,9 @@ const getAuth = async (data: { user_id: string }) => {
     .select()
     .from(authUsers)
     .where(eq(authUsers.user_id, user_id))
+  if (!user_id) {
+    throw new AuthorizationError()
+  }
   return parseAuthModel<AuthUser>(users[0]) as AuthModel
 }
 

@@ -10,7 +10,7 @@ export default function ImageContent({ image }: ImageContentProps) {
   return (
     <Box flow='col'>
       <StaticImage
-        config={image.details.varients?.xl}
+        config={image.details.varients.xl}
         shape='rounded'
       />
     </Box>

@@ -1,5 +1,5 @@
-import type { FocusEvent } from "react"
 import { useId, useLayoutEffect, useRef } from "react"
+import type { FocusEvent } from "react"
 import type { BaseInputConfig } from "@/core/types"
 import { createTitleText } from "@/core/util/strings"
 
@@ -38,16 +38,16 @@ export function useInput<T extends HTMLInputElement | HTMLTextAreaElement>(
   useLayoutEffect(() => {
     if (labelRef.current) {
       if (
-        inputRef.current?.value !== "" ||
-        inputRef.current?.defaultValue !== ""
+        inputRef.current?.value !== ""
+        || inputRef.current.defaultValue !== ""
       ) {
         labelRef.current.classList.add("-translate-x-2")
         labelRef.current.classList.add("-translate-y-7")
         labelRef.current.classList.add("scale-80")
       }
       if (
-        inputRef.current?.value === "" ||
-        inputRef.current?.defaultValue === ""
+        inputRef.current?.value === ""
+        || inputRef.current?.defaultValue === ""
       ) {
         labelRef.current.classList.remove("-translate-x-2")
         labelRef.current.classList.remove("-translate-y-7")
@@ -61,8 +61,8 @@ export function useInput<T extends HTMLInputElement | HTMLTextAreaElement>(
   function inputFocused(focus: boolean) {
     if (labelRef.current) {
       if (
-        inputRef.current?.value === "" ||
-        inputRef.current?.defaultValue === ""
+        inputRef.current?.value === ""
+        || inputRef.current?.defaultValue === ""
       ) {
         if (focus) {
           labelRef.current.classList.add("-translate-x-2")
@@ -79,8 +79,8 @@ export function useInput<T extends HTMLInputElement | HTMLTextAreaElement>(
         }
       }
       if (
-        inputRef.current?.value !== "" &&
-        inputRef.current?.defaultValue !== ""
+        inputRef.current?.value !== ""
+        && inputRef.current?.defaultValue !== ""
       ) {
         labelRef.current.classList.add("-translate-x-2")
         labelRef.current.classList.add("-translate-y-7")

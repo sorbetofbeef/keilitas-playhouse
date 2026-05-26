@@ -15,7 +15,6 @@ import { ToastProvider } from "@/core/components/notifications/Toast/ToastProvid
 import MainContainer from "@/core/components/MainContainer"
 import { NotFound } from "@/core/components/errors/NotFoundError"
 import { DefaultCatchBoundary } from "@/core/components/errors/DefaultCatchComponent"
-import { getAuthSession } from "@/lib/session/session"
 
 export interface MyRouterContext {
   queryClient: QueryClient
@@ -67,7 +66,7 @@ function RootDocument() {
         >
           <div id='toasts' />
           <div id='modal' />
-          <NavBar />
+          <NavBar auth={ctx.auth} />
           <MainContainer id={mainID}>
             <Outlet />
           </MainContainer>

@@ -1,10 +1,11 @@
-import type { ImageDetail } from "@/models/image"
+import type { VariantDetail } from "@/models/processor"
 import type { Shapes, VerticalAlignments } from "../../types"
 
 export interface BaseImageProps {
   align: VerticalAlignments
   shape: Shapes
   zoom: boolean
-  config: ImageDetail
+  is_portrait: boolean
+  config: VariantDetail
   local?: boolean
 }

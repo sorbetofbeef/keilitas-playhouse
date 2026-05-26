@@ -1,4 +1,5 @@
 import type { BaseContainerProps } from "../../types"
+import { setProps } from "@/core/lib/theme/theme"
 
 export const ButtonGroup = ({
   children,
@@ -6,37 +7,25 @@ export const ButtonGroup = ({
   align = "center",
   justify = "center",
   className = "",
-  sx = {},
+  styles = {},
 }: Partial<
   Pick<
     BaseContainerProps,
-    "sx" | "align" | "justify" | "flow" | "children" | "className"
+    "styles" | "align" | "justify" | "flow" | "children" | "className"
   >
 >) => {
-  const direction = {
-    col: "flex-col gap-y-2 justify-start items-center sm:gap-y-10",
-    row: "flex-row gap-x-2 justify-center items-stretch sm:gap-x-10",
-  }[flow]
-
-  const alignment = {
-    start: "items-start",
-    center: "items-center",
-    end: "items-end",
-    stretch: "items-stretch",
-  }[align]
-
-  const justification = {
-    start: "justify-start",
-    center: "justify-center",
-    end: "justify-end",
-    evenly: "justify-evenly",
-    between: "justify-between",
-  }[justify]
-
+  const { sx, cx } = setProps({
+    flow,
+    align,
+    styles,
+    justify,
+    className,
+    spacing: { gapX: 2, gapY: 0 },
+  })
   return (
     <div
       style={{ ...sx }}
-      className={`flex flex-1 min-w-max ${direction} ${justification} ${alignment} ${className}`}
+      className={`flex flex-1 min-w-max ${cx}`}
     >
       {children}
     </div>

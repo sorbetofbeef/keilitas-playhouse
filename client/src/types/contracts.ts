@@ -107,6 +107,8 @@ interface NotifyUserEvent {
   type:
     | ServerEvents.ImageEventCreated
     | ServerEvents.ImageEventUpdated
+    | ServerEvents.VideoEventCreated
+    | ServerEvents.VideoEventUpdated
     | ServerEvents.UserEventCreated
     | ServerEvents.UserEventUpdated
     | ServerEvents.UserEventLoggedIn

@@ -9,26 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VideosRouteRouteImport } from './routes/videos/route'
 import { Route as ProfileRouteRouteImport } from './routes/profile/route'
 import { Route as ImagesRouteRouteImport } from './routes/images/route'
 import { Route as ContentRouteRouteImport } from './routes/content/route'
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VideosIndexRouteImport } from './routes/videos/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as ImagesIndexRouteImport } from './routes/images/index'
+import { Route as VideosIdRouteImport } from './routes/videos/$id'
 import { Route as ImagesIdRouteImport } from './routes/images/$id'
 import { Route as ContentVideosRouteImport } from './routes/content/videos'
 import { Route as ContentImagesRouteImport } from './routes/content/images'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as ApiV1PublicVideosRouteImport } from './routes/api/v1/public/videos'
 import { Route as ApiV1PublicRegisterRouteImport } from './routes/api/v1/public/register'
 import { Route as ApiV1PublicLogoutRouteImport } from './routes/api/v1/public/logout'
 import { Route as ApiV1PublicLoginRouteImport } from './routes/api/v1/public/login'
 import { Route as ApiV1PublicImagesRouteImport } from './routes/api/v1/public/images'
+import { Route as ApiV1PrivateVideosRouteImport } from './routes/api/v1/private/videos'
 import { Route as ApiV1PrivateUserRouteImport } from './routes/api/v1/private/user'
 import { Route as ApiV1PrivateImagesRouteImport } from './routes/api/v1/private/images'
+import { Route as ApiV1PublicVideosIdRouteImport } from './routes/api/v1/public/videos.$id'
 import { Route as ApiV1PublicImagesIdRouteImport } from './routes/api/v1/public/images.$id'
 
+const VideosRouteRoute = VideosRouteRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRouteRoute = ProfileRouteRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -54,6 +65,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideosIndexRoute = VideosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => VideosRouteRoute,
+} as any)
 const ProfileIndexRoute = ProfileIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -63,6 +79,11 @@ const ImagesIndexRoute = ImagesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ImagesRouteRoute,
+} as any)
+const VideosIdRoute = VideosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => VideosRouteRoute,
 } as any)
 const ImagesIdRoute = ImagesIdRouteImport.update({
   id: '/$id',
@@ -89,6 +110,11 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const ApiV1PublicVideosRoute = ApiV1PublicVideosRouteImport.update({
+  id: '/api/v1/public/videos',
+  path: '/api/v1/public/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1PublicRegisterRoute = ApiV1PublicRegisterRouteImport.update({
   id: '/api/v1/public/register',
   path: '/api/v1/public/register',
@@ -109,6 +135,11 @@ const ApiV1PublicImagesRoute = ApiV1PublicImagesRouteImport.update({
   path: '/api/v1/public/images',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1PrivateVideosRoute = ApiV1PrivateVideosRouteImport.update({
+  id: '/api/v1/private/videos',
+  path: '/api/v1/private/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1PrivateUserRoute = ApiV1PrivateUserRouteImport.update({
   id: '/api/v1/private/user',
   path: '/api/v1/private/user',
@@ -118,6 +149,11 @@ const ApiV1PrivateImagesRoute = ApiV1PrivateImagesRouteImport.update({
   id: '/api/v1/private/images',
   path: '/api/v1/private/images',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PublicVideosIdRoute = ApiV1PublicVideosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiV1PublicVideosRoute,
 } as any)
 const ApiV1PublicImagesIdRoute = ApiV1PublicImagesIdRouteImport.update({
   id: '/$id',
@@ -131,20 +167,26 @@ export interface FileRoutesByFullPath {
   '/content': typeof ContentRouteRouteWithChildren
   '/images': typeof ImagesRouteRouteWithChildren
   '/profile': typeof ProfileRouteRouteWithChildren
+  '/videos': typeof VideosRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/content/images': typeof ContentImagesRoute
   '/content/videos': typeof ContentVideosRoute
   '/images/$id': typeof ImagesIdRoute
+  '/videos/$id': typeof VideosIdRoute
   '/images/': typeof ImagesIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/videos/': typeof VideosIndexRoute
   '/api/v1/private/images': typeof ApiV1PrivateImagesRoute
   '/api/v1/private/user': typeof ApiV1PrivateUserRoute
+  '/api/v1/private/videos': typeof ApiV1PrivateVideosRoute
   '/api/v1/public/images': typeof ApiV1PublicImagesRouteWithChildren
   '/api/v1/public/login': typeof ApiV1PublicLoginRoute
   '/api/v1/public/logout': typeof ApiV1PublicLogoutRoute
   '/api/v1/public/register': typeof ApiV1PublicRegisterRoute
+  '/api/v1/public/videos': typeof ApiV1PublicVideosRouteWithChildren
   '/api/v1/public/images/$id': typeof ApiV1PublicImagesIdRoute
+  '/api/v1/public/videos/$id': typeof ApiV1PublicVideosIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -155,15 +197,20 @@ export interface FileRoutesByTo {
   '/content/images': typeof ContentImagesRoute
   '/content/videos': typeof ContentVideosRoute
   '/images/$id': typeof ImagesIdRoute
+  '/videos/$id': typeof VideosIdRoute
   '/images': typeof ImagesIndexRoute
   '/profile': typeof ProfileIndexRoute
+  '/videos': typeof VideosIndexRoute
   '/api/v1/private/images': typeof ApiV1PrivateImagesRoute
   '/api/v1/private/user': typeof ApiV1PrivateUserRoute
+  '/api/v1/private/videos': typeof ApiV1PrivateVideosRoute
   '/api/v1/public/images': typeof ApiV1PublicImagesRouteWithChildren
   '/api/v1/public/login': typeof ApiV1PublicLoginRoute
   '/api/v1/public/logout': typeof ApiV1PublicLogoutRoute
   '/api/v1/public/register': typeof ApiV1PublicRegisterRoute
+  '/api/v1/public/videos': typeof ApiV1PublicVideosRouteWithChildren
   '/api/v1/public/images/$id': typeof ApiV1PublicImagesIdRoute
+  '/api/v1/public/videos/$id': typeof ApiV1PublicVideosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -172,20 +219,26 @@ export interface FileRoutesById {
   '/content': typeof ContentRouteRouteWithChildren
   '/images': typeof ImagesRouteRouteWithChildren
   '/profile': typeof ProfileRouteRouteWithChildren
+  '/videos': typeof VideosRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/content/images': typeof ContentImagesRoute
   '/content/videos': typeof ContentVideosRoute
   '/images/$id': typeof ImagesIdRoute
+  '/videos/$id': typeof VideosIdRoute
   '/images/': typeof ImagesIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/videos/': typeof VideosIndexRoute
   '/api/v1/private/images': typeof ApiV1PrivateImagesRoute
   '/api/v1/private/user': typeof ApiV1PrivateUserRoute
+  '/api/v1/private/videos': typeof ApiV1PrivateVideosRoute
   '/api/v1/public/images': typeof ApiV1PublicImagesRouteWithChildren
   '/api/v1/public/login': typeof ApiV1PublicLoginRoute
   '/api/v1/public/logout': typeof ApiV1PublicLogoutRoute
   '/api/v1/public/register': typeof ApiV1PublicRegisterRoute
+  '/api/v1/public/videos': typeof ApiV1PublicVideosRouteWithChildren
   '/api/v1/public/images/$id': typeof ApiV1PublicImagesIdRoute
+  '/api/v1/public/videos/$id': typeof ApiV1PublicVideosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -195,20 +248,26 @@ export interface FileRouteTypes {
     | '/content'
     | '/images'
     | '/profile'
+    | '/videos'
     | '/auth/login'
     | '/auth/register'
     | '/content/images'
     | '/content/videos'
     | '/images/$id'
+    | '/videos/$id'
     | '/images/'
     | '/profile/'
+    | '/videos/'
     | '/api/v1/private/images'
     | '/api/v1/private/user'
+    | '/api/v1/private/videos'
     | '/api/v1/public/images'
     | '/api/v1/public/login'
     | '/api/v1/public/logout'
     | '/api/v1/public/register'
+    | '/api/v1/public/videos'
     | '/api/v1/public/images/$id'
+    | '/api/v1/public/videos/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -219,15 +278,20 @@ export interface FileRouteTypes {
     | '/content/images'
     | '/content/videos'
     | '/images/$id'
+    | '/videos/$id'
     | '/images'
     | '/profile'
+    | '/videos'
     | '/api/v1/private/images'
     | '/api/v1/private/user'
+    | '/api/v1/private/videos'
     | '/api/v1/public/images'
     | '/api/v1/public/login'
     | '/api/v1/public/logout'
     | '/api/v1/public/register'
+    | '/api/v1/public/videos'
     | '/api/v1/public/images/$id'
+    | '/api/v1/public/videos/$id'
   id:
     | '__root__'
     | '/'
@@ -235,20 +299,26 @@ export interface FileRouteTypes {
     | '/content'
     | '/images'
     | '/profile'
+    | '/videos'
     | '/auth/login'
     | '/auth/register'
     | '/content/images'
     | '/content/videos'
     | '/images/$id'
+    | '/videos/$id'
     | '/images/'
     | '/profile/'
+    | '/videos/'
     | '/api/v1/private/images'
     | '/api/v1/private/user'
+    | '/api/v1/private/videos'
     | '/api/v1/public/images'
     | '/api/v1/public/login'
     | '/api/v1/public/logout'
     | '/api/v1/public/register'
+    | '/api/v1/public/videos'
     | '/api/v1/public/images/$id'
+    | '/api/v1/public/videos/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -257,16 +327,26 @@ export interface RootRouteChildren {
   ContentRouteRoute: typeof ContentRouteRouteWithChildren
   ImagesRouteRoute: typeof ImagesRouteRouteWithChildren
   ProfileRouteRoute: typeof ProfileRouteRouteWithChildren
+  VideosRouteRoute: typeof VideosRouteRouteWithChildren
   ApiV1PrivateImagesRoute: typeof ApiV1PrivateImagesRoute
   ApiV1PrivateUserRoute: typeof ApiV1PrivateUserRoute
+  ApiV1PrivateVideosRoute: typeof ApiV1PrivateVideosRoute
   ApiV1PublicImagesRoute: typeof ApiV1PublicImagesRouteWithChildren
   ApiV1PublicLoginRoute: typeof ApiV1PublicLoginRoute
   ApiV1PublicLogoutRoute: typeof ApiV1PublicLogoutRoute
   ApiV1PublicRegisterRoute: typeof ApiV1PublicRegisterRoute
+  ApiV1PublicVideosRoute: typeof ApiV1PublicVideosRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -302,6 +382,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/videos/': {
+      id: '/videos/'
+      path: '/'
+      fullPath: '/videos/'
+      preLoaderRoute: typeof VideosIndexRouteImport
+      parentRoute: typeof VideosRouteRoute
+    }
     '/profile/': {
       id: '/profile/'
       path: '/'
@@ -315,6 +402,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/images/'
       preLoaderRoute: typeof ImagesIndexRouteImport
       parentRoute: typeof ImagesRouteRoute
+    }
+    '/videos/$id': {
+      id: '/videos/$id'
+      path: '/$id'
+      fullPath: '/videos/$id'
+      preLoaderRoute: typeof VideosIdRouteImport
+      parentRoute: typeof VideosRouteRoute
     }
     '/images/$id': {
       id: '/images/$id'
@@ -351,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/api/v1/public/videos': {
+      id: '/api/v1/public/videos'
+      path: '/api/v1/public/videos'
+      fullPath: '/api/v1/public/videos'
+      preLoaderRoute: typeof ApiV1PublicVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/public/register': {
       id: '/api/v1/public/register'
       path: '/api/v1/public/register'
@@ -379,6 +480,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PublicImagesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/private/videos': {
+      id: '/api/v1/private/videos'
+      path: '/api/v1/private/videos'
+      fullPath: '/api/v1/private/videos'
+      preLoaderRoute: typeof ApiV1PrivateVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/private/user': {
       id: '/api/v1/private/user'
       path: '/api/v1/private/user'
@@ -392,6 +500,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/v1/private/images'
       preLoaderRoute: typeof ApiV1PrivateImagesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/public/videos/$id': {
+      id: '/api/v1/public/videos/$id'
+      path: '/$id'
+      fullPath: '/api/v1/public/videos/$id'
+      preLoaderRoute: typeof ApiV1PublicVideosIdRouteImport
+      parentRoute: typeof ApiV1PublicVideosRoute
     }
     '/api/v1/public/images/$id': {
       id: '/api/v1/public/images/$id'
@@ -457,6 +572,20 @@ const ProfileRouteRouteWithChildren = ProfileRouteRoute._addFileChildren(
   ProfileRouteRouteChildren,
 )
 
+interface VideosRouteRouteChildren {
+  VideosIdRoute: typeof VideosIdRoute
+  VideosIndexRoute: typeof VideosIndexRoute
+}
+
+const VideosRouteRouteChildren: VideosRouteRouteChildren = {
+  VideosIdRoute: VideosIdRoute,
+  VideosIndexRoute: VideosIndexRoute,
+}
+
+const VideosRouteRouteWithChildren = VideosRouteRoute._addFileChildren(
+  VideosRouteRouteChildren,
+)
+
 interface ApiV1PublicImagesRouteChildren {
   ApiV1PublicImagesIdRoute: typeof ApiV1PublicImagesIdRoute
 }
@@ -468,18 +597,32 @@ const ApiV1PublicImagesRouteChildren: ApiV1PublicImagesRouteChildren = {
 const ApiV1PublicImagesRouteWithChildren =
   ApiV1PublicImagesRoute._addFileChildren(ApiV1PublicImagesRouteChildren)
 
+interface ApiV1PublicVideosRouteChildren {
+  ApiV1PublicVideosIdRoute: typeof ApiV1PublicVideosIdRoute
+}
+
+const ApiV1PublicVideosRouteChildren: ApiV1PublicVideosRouteChildren = {
+  ApiV1PublicVideosIdRoute: ApiV1PublicVideosIdRoute,
+}
+
+const ApiV1PublicVideosRouteWithChildren =
+  ApiV1PublicVideosRoute._addFileChildren(ApiV1PublicVideosRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   ContentRouteRoute: ContentRouteRouteWithChildren,
   ImagesRouteRoute: ImagesRouteRouteWithChildren,
   ProfileRouteRoute: ProfileRouteRouteWithChildren,
+  VideosRouteRoute: VideosRouteRouteWithChildren,
   ApiV1PrivateImagesRoute: ApiV1PrivateImagesRoute,
   ApiV1PrivateUserRoute: ApiV1PrivateUserRoute,
+  ApiV1PrivateVideosRoute: ApiV1PrivateVideosRoute,
   ApiV1PublicImagesRoute: ApiV1PublicImagesRouteWithChildren,
   ApiV1PublicLoginRoute: ApiV1PublicLoginRoute,
   ApiV1PublicLogoutRoute: ApiV1PublicLogoutRoute,
   ApiV1PublicRegisterRoute: ApiV1PublicRegisterRoute,
+  ApiV1PublicVideosRoute: ApiV1PublicVideosRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

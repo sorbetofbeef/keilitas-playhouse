@@ -1,4 +1,4 @@
-import type { Endpoint } from '../api/Endpoint'
+import type { Endpoint } from "../api/Endpoint"
 
 export interface RequestConfig {
   pathValues?: Array<string>
@@ -102,10 +102,10 @@ export function createRequest<T = undefined>(
 ) {
   const [url, method] = ep.getURL()
   const keepalive = config.keepAlive
-  const credentials = config.withCredentials ? 'include' : undefined
+  const credentials = config.withCredentials ? "include" : undefined
   let headers: HeadersInit = {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
+    Accept: "application/json",
+    "Content-Type": "application/json",
   }
 
   if (config.headers) {

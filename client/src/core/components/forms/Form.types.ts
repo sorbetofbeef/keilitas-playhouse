@@ -1,5 +1,6 @@
 import type { EventHandler, FocusEvent, RefObject, SyntheticEvent } from "react"
 import type {
+  Align,
   BaseContainerProps,
   BaseInputConfig,
   BaseVarients,
@@ -8,6 +9,7 @@ import type {
   Flow,
   Icons,
   InputOptions,
+  Justify,
   Sizes,
   TextSizes,
 } from "../../types"
@@ -25,6 +27,8 @@ interface InputProps<T extends HTMLInputElement | HTMLTextAreaElement> {
 interface FieldProps {
   config: BaseInputConfig
   flow?: Flow
+  justify?: Justify
+  align?: Align
   className?: string
 }
 

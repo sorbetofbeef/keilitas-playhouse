@@ -1,9 +1,10 @@
 import type { PaperProps } from "./Paper.types.ts"
+import { setProps } from "@/core/lib/theme/theme"
 
 export const Paper = ({
   children,
   size = "fit",
-  varient = "outline",
+  varient = "primary",
 }: Partial<PaperProps>) => {
   const paperSize = {
     xl: "min-h-4xl sm:w-7xl",
@@ -15,24 +16,21 @@ export const Paper = ({
     full: "h-40 sm:size-full",
   }[size]
 
-  const colorScheme = {
-    outline:
-      "from-surface-from to-surface-to text-surface-text shadow-shadow/70 border-surface-text/70",
-    primary:
-      "from-primary-from to-primary text-surface-text shadow-shadow/70 border-primary/70",
-    secondary:
-      "from-secondary-from to-secondary text-surface-text shadow-shadow/70 border-secondary/70",
-  }[varient]
-
-  const shadows = {
-    raised: "shadow-md",
-    inset: "inset-shadow-sm inset-shadow-shadow/50",
-    flat: "shadow-none shadow-none",
-  }["raised"]
+  const { sx, cx } = setProps({
+    bg: varient,
+    border: "border",
+    shadow: varient,
+    shape: "rounded",
+    spacing: { pX: 4, pY: 4 },
+    align: "center",
+    justify: "center",
+    flow: "col",
+  })
 
   return (
     <div
-      className={`flex flex-col flex-1 sm:flex-initial justify-center items-center w-full p-2 sm:p-4 rounded-md bg-linear-100 ${paperSize} ${shadows} ${colorScheme} border-0`}
+      style={{ ...sx }}
+      className={`flex flex-1 sm:flex-initial w-full bg-linear-100 ${paperSize} ${cx}`}
     >
       {children}
     </div>

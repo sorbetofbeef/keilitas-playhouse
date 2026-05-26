@@ -12,7 +12,7 @@ export const DimBackground = ({ onClick }: OverlayProps) => {
       animate={{ opacity: 0.6 }}
       exit={{ opacity: 0 }}
       onClick={(e: SyntheticEvent<Element, Event>) => onClick(e)}
-      className='fixed top-0 bg-neutral-dark inset-x-0 w-full h-full z-2000'
+      className='fixed top-0 bg-secondary inset-x-0 w-full h-full z-2000'
     />
   )
 }

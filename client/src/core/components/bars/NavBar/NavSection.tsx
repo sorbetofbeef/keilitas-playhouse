@@ -1,8 +1,8 @@
+import { useNavContext } from "./NavBarWrapper"
 import type { ReactNode } from "react"
 import type { AuthModel } from "@/models/auth"
 import type { Flow } from "../../../types"
 import type { NavRoute } from "./NavBar.types"
-import { useNavContext } from "./NavBarWrapper"
 
 export function NavSection(props: {
   children: (item: NavRoute, key?: string) => ReactNode
@@ -26,7 +26,7 @@ export function NavSection(props: {
 
   return (
     <ul
-      className={`list-none flex ${flow === "row" ? "flex-row items-stretch" : ""}  ${flow === "col" ? "flex-col mt-20 items-stretch" : ""} justify-end`}
+      className={`list-none flex ${flow === "row" ? "flex-row items-stretch gap-x-5" : ""}  ${flow === "col" ? "flex-col mt-20 items-stretch gap-y-5" : ""} justify-end`}
     >
       {navRoutes.map(([key, item]) => {
         return children(item, key)

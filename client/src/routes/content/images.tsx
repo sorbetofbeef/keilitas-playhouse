@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { Suspense, useState } from "react"
+import { useSuspenseQuery } from "@tanstack/react-query"
 import UserMedia from "./-components/UserMedia"
 import type { ChangeEvent } from "react"
 import type { BaseInputConfig, FileInputOptions } from "@/core/types"
@@ -66,11 +66,9 @@ function RouteComponent() {
   const ctx = Route.useRouteContext()
   const { auth } = ctx
 
-  const {
-    data: images,
-    status: queryStatus,
-    error: queryError,
-  } = useQuery(userImagesQueryOpts())
+  const { data: images, error: queryError } = useSuspenseQuery(
+    userImagesQueryOpts(),
+  )
 
   const {
     error: mutateError,
@@ -83,18 +81,6 @@ function RouteComponent() {
   const { deleteFn, status: deleteStatus } = deleteImage
 
   const size = "md"
-
-  if (queryStatus === "pending") {
-    return (
-      <Box
-        flow='col'
-        justify='center'
-        align='center'
-      >
-        <Spinner size='3xl' />
-      </Box>
-    )
-  }
 
   if (queryError) {
     return (
@@ -155,22 +141,35 @@ function RouteComponent() {
       </PaperModal>
       <Box flow='col'>
         <Box flow='row'>
-          {images.map((image) =>
-            image.details.varients?.[size] ?
-              <UserMedia
-                key={image.id}
-                media={image}
-                error={mutateError}
-                status={{ update: updateStatus, delete: deleteStatus }}
-                handleUpdate={updateFn}
-                handleDelete={deleteFn}
-                config={image.details.varients[size]}
-              />
-            : null,
-          )}
-          {vars && uploadStatus === "success" ?
-            <Spinner />
-          : null}
+          <Suspense
+            fallback={
+              <Box
+                flow='col'
+                justify='center'
+                align='center'
+              >
+                <Spinner size='3xl' />
+              </Box>
+            }
+          >
+            {images.length > 0 ?
+              images.map((image) => (
+                <UserMedia
+                  key={image.id}
+                  portrait={image.details.is_portrait}
+                  media={image}
+                  error={mutateError}
+                  status={{ update: updateStatus, delete: deleteStatus }}
+                  handleUpdate={updateFn}
+                  handleDelete={deleteFn}
+                  config={image.details.varients[size]}
+                />
+              ))
+            : null}
+            {vars && uploadStatus === "success" ?
+              <Spinner />
+            : null}
+          </Suspense>
         </Box>
         <ButtonGroup flow='row'>
           <TextIconButton

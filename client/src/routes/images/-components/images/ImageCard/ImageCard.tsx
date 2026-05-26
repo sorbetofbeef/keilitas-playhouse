@@ -14,7 +14,7 @@ export const ImageCard = ({ image }: ImageCardProps) => {
       content={{
         title: image.title,
         subTitle: image.description,
-        contentConfig: image.details.varients?.sm,
+        contentConfig: image.details.varients.sm,
       }}
     ></ImageTitleCard>
   )

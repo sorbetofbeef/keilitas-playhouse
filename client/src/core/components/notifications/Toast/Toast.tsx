@@ -1,10 +1,10 @@
-import { CircleAlert, CircleCheck, CircleX } from 'lucide-react'
-import { motion } from 'motion/react'
-import { useLayoutEffect, useRef } from 'react'
-import { Box } from '../../containers/Box'
-import { Text } from '../../typography/Text'
-import type { BaseVarients, GhostVarient } from '../../../types'
-import type { ToastProps } from './Toast.types'
+import { CircleAlert, CircleCheck, CircleX } from "lucide-react"
+import { motion } from "motion/react"
+import { useLayoutEffect, useRef } from "react"
+import { Box } from "../../containers/Box"
+import { Text } from "../../typography/Text"
+import type { BaseVarients, GhostVarient } from "../../../types"
+import type { ToastProps } from "./Toast.types"
 
 export const Toast = (props: ToastProps) => {
   const timerRef = useRef<number | null>(null)
@@ -12,22 +12,22 @@ export const Toast = (props: ToastProps) => {
 
   const colors = {
     success:
-      'text-success-fg from-surface-from to-on-success shadow-success-dark/50 border-success/50',
+      "text-fg-success from-from-success to-to-success shadow-shadow-success/50 border-border-success/50",
     error:
-      'text-error-fg from-surface-from to-on-error shadow-error-dark/50 border-error/50',
-    info: 'text-surface-text from-surface-from to-surface-to shadow-shadow/50 border-surface-text/50',
+      "text-fg-error from-from=error to-to-error shadow-shadow-error/50 border-border-error/50",
+    info: "text-fg-info from-from-info to-to-info shadow-shadow-info/50 border-border-info/50",
   }[level]
 
   const textColor = {
-    success: 'success',
-    error: 'error',
-    info: 'primary',
+    success: "success",
+    error: "error",
+    info: "primary",
   }[level]
 
   const iconColor = {
-    success: 'stroke-surface-text',
-    error: 'stroke-surface-text',
-    info: 'stroke-surface-text',
+    success: "stroke-success",
+    error: "stroke-error",
+    info: "stroke-info",
   }[level]
 
   const LevelIcon = {
@@ -94,7 +94,7 @@ export const Toast = (props: ToastProps) => {
         <Text
           size='xl'
           varient={textColor as BaseVarients | GhostVarient}
-          decoration={['bd']}
+          decorations={["bd"]}
         >
           {message}
         </Text>

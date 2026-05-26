@@ -4,6 +4,7 @@ import type { BaseImageProps } from "./Image.types"
 export const StaticImage = (props: Partial<BaseImageProps>) => {
   const {
     config,
+    is_portrait = true,
     local = false,
     align = "middle",
     shape = "none",
@@ -37,24 +38,25 @@ export const StaticImage = (props: Partial<BaseImageProps>) => {
     duration: 1.5,
   }
 
-  const imageURL = imageConfig
-    ? local === false
-      ? `https://storage.googleapis.com/keilitas_playhouse/${imageConfig.path}`
+  const imageURL =
+    imageConfig ?
+      local === false ?
+        `https://storage.googleapis.com/keilitas_playhouse/${imageConfig.path}`
       : imageConfig.path
     : undefined
 
-  return imageConfig ? (
-    <motion.img
-      whileHover={zoom ? whileHover : undefined}
-      transition={zoom ? transition : undefined}
-      src={imageURL}
-      alt={imageConfig.alt}
-      width={imageConfig.res[0]}
-      height={imageConfig.res[1]}
-      style={{
-        borderRadius: imageShape,
-      }}
-      className={`h-full object-cover  ${local ? "animate-spin" : ""} ${objectPosition}`}
-    />
-  ) : null
+  return imageConfig ?
+      <motion.img
+        whileHover={zoom ? whileHover : undefined}
+        transition={zoom ? transition : undefined}
+        src={imageURL}
+        alt={imageConfig.alt}
+        width={is_portrait ? imageConfig.res[1] : imageConfig.res[0]}
+        height={is_portrait ? imageConfig.res[0] : imageConfig.res[1]}
+        style={{
+          borderRadius: imageShape,
+        }}
+        className={`h-full object-cover  ${local ? "animate-spin" : ""} ${objectPosition}`}
+      />
+    : null
 }

@@ -44,6 +44,16 @@ func (ws *vidProcessorConnMgr) VidProcessorWebSocket(w http.ResponseWriter, r *h
 		}
 	}()
 
+	// Initialize queue consumers
+	queues := []string{string(messaging.NotifyVideoEventResponseQueue)}
+
+	for i := range queues {
+		consumer := messaging.NewQueueConsumer(mq, ws.conn, queues[i])
+		if err := consumer.Start(ctx); err != nil {
+			log.Printf("failed to start queue: %v", err)
+			continue
+		}
+	}
 	log.Printf("Adding connection to manager: %s", userID)
 
 	for {

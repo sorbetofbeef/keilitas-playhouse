@@ -7,15 +7,11 @@ export interface VariantDetail {
   res: [number, number]
 }
 
-export interface Preview {
-  [k: string]: string | boolean | Record<"thumbnail", VariantDetail>
-  filename: string
-  is_portrait: boolean
-  varients: Record<"thumbnail", VariantDetail>
-}
-
 export interface Details {
-  [k: string]: string | boolean | Record<ImageSizes | VideoSizes, VariantDetail>
+  [k: string]:
+    | string
+    | boolean
+    | Record<ImageSizes | VideoSizes | "thumbnail", VariantDetail>
   filename: string
   is_portrait: boolean
   varients: Record<VideoSizes | ImageSizes, VariantDetail>
@@ -29,9 +25,9 @@ export interface ProcessImageModel {
 }
 
 export interface ProcessVideoModel {
-  [k: string]: string | Details | Array<Preview>
+  [k: string]: string | Details | Array<Details>
   id: string
   owner_id: string
-  previews: Array<Preview>
+  previews: Array<Details>
   details: Details
 }

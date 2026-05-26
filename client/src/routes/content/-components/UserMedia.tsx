@@ -57,7 +57,7 @@ export default function UserMedia(props: {
   const submitButton: FormButtonConfig = {
     text: "Update",
     loadingText: "Updating...",
-    varient: "outline",
+    varient: "brand",
     size: "md",
   }
 
@@ -124,7 +124,7 @@ export default function UserMedia(props: {
               <IconButton
                 icon='edit'
                 size='sm'
-                varient='outline'
+                varient='brand'
                 onClick={openEdit}
               />
               <IconButton

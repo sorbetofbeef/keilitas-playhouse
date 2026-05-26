@@ -41,16 +41,16 @@ const Card = ({ children, transition, ...rest }: HoverableCardProps) => {
       error: "from-error-from to-error-to",
     }[size],
     colorScheme: {
-      outline:
-        "from-surface to-primary-from text-surface-text shadow-secondary/50 border-neutral-dark/50",
+      brand:
+        "from-from-brand to-to-brand text-fg-brand shadow-shadow-brand/50 border-border-primary/50",
       primary:
-        "from-surface to-on-primary text-surface-text shadow-primary/50 border-primary/50",
+        "from-from-primary to-to-primary text-fg shadow-shadow-primary/50 border-border-brand/50",
       secondary:
-        "from-surface to-on-secondary text-surface-text shadow-secondary/50 border-secondary/50",
+        "from-from-secondary to-to-secondary text-fg-alt shadow-shadow-secondary/50 border-border-secondary/50",
       success:
-        "from-success to-success-50 text-surface-text shadow-success/50 border-success/50",
+        "from-from-success to-to-success text-fg-success shadow-shadow-success/50 border-border-success/50",
       error:
-        "from-surface to-error-50 text-surface-text shadow-error/50 border-error/50",
+        "from-from-error to-to-error text-fg-error shadow-shadow-error/50 border-border-error/50",
     }[varient],
     shadowVariant: {
       raised: "shadow-lg",
@@ -159,9 +159,9 @@ export const ImageTitleCard = ({
   isLink = false,
   to = "",
   size = "md",
-  varient = "outline",
+  varient = "primary",
   hidden = false,
-  sx = {},
+  styles: sx = {},
 }: Partial<CardProps>) => {
   const { title, subTitle, contentConfig } = content
 
@@ -177,7 +177,7 @@ export const ImageTitleCard = ({
     <BaseCard
       className={className}
       isLink={isLink}
-      sx={sx}
+      styles={sx}
       to={to}
       size={size}
       varient={varient}
@@ -189,14 +189,14 @@ export const ImageTitleCard = ({
           tag='h4'
           varient={varient}
           size={titleSize as TextSizes}
-          decoration={[]}
+          decorations={[]}
         >
           {title}
         </Heading>
         <SubHeading
           varient={varient}
           size={size}
-          decoration={["it"]}
+          decorations={["it"]}
         >
           {subTitle}
         </SubHeading>
@@ -213,16 +213,16 @@ export const ImageTitleInfoCard = ({
   isLink = false,
   to = undefined,
   size = "md",
-  varient = "outline",
+  varient = "primary",
   hidden = false,
-  sx = {},
+  styles: sx = {},
 }: Partial<CardProps>) => {
   const { title, contentConfig } = content
   return (
     <BaseCard
       className={className}
       isLink={isLink}
-      sx={sx}
+      styles={sx}
       to={to}
       size={size}
       varient={varient}
@@ -238,7 +238,7 @@ export const ImageTitleInfoCard = ({
           tag='h4'
           size={size}
           varient={varient}
-          decoration={[]}
+          decorations={[]}
         >
           {title}
         </Heading>

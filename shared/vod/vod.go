@@ -11,28 +11,47 @@ type VideoFormat int
 const (
 	MP4 VideoFormat = iota
 	MOV
-	MKV
 	AVI
 	WebM
-	WMV
+	OGG
+	MPEG
+	TS
 )
+
+type VideoContentType string
+
+const (
+	MP4Content  VideoContentType = "mp4"
+	MOVContent  VideoContentType = "quicktime"
+	WEBMContent VideoContentType = "webm"
+	TSContent   VideoContentType = "mp2t"
+	OGGContent  VideoContentType = "ogg"
+	MPEGContent VideoContentType = "mpeg"
+	AVIContent  VideoContentType = "x-msvideo"
+)
+
+func (c *VideoContentType) String() string {
+	return string(*c)
+}
 
 var formatMap = map[VideoFormat]string{
 	MP4:  "mp4",
 	MOV:  "mov",
+	OGG:  "ogv",
 	AVI:  "avi",
-	WMV:  "wmv",
 	WebM: "webm",
-	MKV:  "mkv",
+	TS:   "ts",
+	MPEG: "mpeg",
 }
 
 var videoExts = map[string]VideoFormat{
 	"mp4":  MP4,
 	"mov":  MOV,
 	"avi":  AVI,
-	"wmv":  WMV,
 	"webm": WebM,
-	"mkv":  MKV,
+	"ogv":  OGG,
+	"ts":   TS,
+	"mpeg": MPEG,
 }
 
 func (v *VideoFormat) String() string {

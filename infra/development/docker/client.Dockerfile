@@ -21,7 +21,7 @@ FROM oven/bun:alpine AS builder
 WORKDIR /build
 
 COPY client/package.json client/bun.lock ./
-RUN bun install --frozen-lockfile
+RUN bun install
 
 COPY client ./
 RUN bun run build
@@ -40,7 +40,7 @@ COPY --from=builder --chown=bunrunner:bunrunner /build/.output /app/.output
 COPY --from=builder --chown=bunrunner:bunrunner /build/package.json /app/package.json
 # COPY --from=installer --chown=bunrunner:bunrunner /install/drizzle/ /install/drizzle.config.ts ./
 
-ENV NODE_ENV="production"
+ENV NODE_ENV="development"
 ENV PORT=3000
 ENV HOST=0.0.0.0
 ENV DEBUG="true"

@@ -1,11 +1,10 @@
-import { queryOptions } from '@tanstack/react-query'
-import { getFn } from '../util/api'
-import type { UserModel } from '@/models/user'
+import { queryOptions } from "@tanstack/react-query"
+import { getAuthUser } from "./auth.functions"
 
 function authQueryOpts() {
   return queryOptions({
-    queryKey: ['private', 'user'],
-    queryFn: getFn<UserModel>,
+    queryKey: ["private", "user"],
+    queryFn: getAuthUser,
   })
 }
 

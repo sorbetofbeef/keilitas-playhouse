@@ -130,10 +130,11 @@ func PopulateThumbFlags() *ThumbFlags {
 func NewThumbCmd(isPortrait bool) *ThumbnailCmd {
 	var scale string
 	if isPortrait {
-		scale = "scale=256:-1"
+		scale = "scale=256:144:force_original_aspect_ratio=decrease,pad=256:144:(ow-iw)/2:(oh-ih)/2"
 	} else {
-		scale = "scale=-1,256"
+		scale = "scale=256,-1"
 	}
+
 	return &ThumbnailCmd{
 		fps:    "fps",
 		scale:  scale,

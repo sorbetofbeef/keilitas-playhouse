@@ -1,3 +1,4 @@
+import { setProps } from "../../lib/theme/theme"
 import type { HeadingProps } from "./Heading.types"
 
 export const Heading = ({
@@ -5,7 +6,7 @@ export const Heading = ({
   align = "center",
   size = "lg",
   varient = "primary",
-  decoration = ["ul"],
+  decorations = ["ul"],
   children,
   className,
 }: Partial<HeadingProps>) => {
@@ -27,47 +28,16 @@ export const Heading = ({
     h4: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h4 {...props} />,
   }
 
-  const alignment = {
-    start: "text-start",
-    center: "mx-auto text-center",
-    end: "text-end",
-    stretch: "text-center",
-  }[align]
-
-  const colorScheme = {
-    transparent: "text-fg decoration-primary",
-    outline: "text-fg decoration-neutral-dark",
-    primary: "text-fg decoration-primary",
-    secondary: "text-fg decoration-secondary",
-    error: "text-error-fg decoration-error",
-    success: "text-success-fg decoration-success",
-    overlay: "text-fg-light decoration-neutral",
-  }[varient]
-
-  const textDecoration = {
-    it: "italic",
-    ul: "underline",
-    ol: "overline",
-    st: "strikethrough",
-    bl: "",
-    eb: "",
-    bd: "",
-    sb: "",
-  }
-
-  const dClass = []
-
-  for (const decor of decoration) {
-    dClass.push(textDecoration[decor])
-  }
-
-  const decorationClasses = dClass.length > 1 ? dClass.join(" ") : dClass[0]
+  const { cx } = setProps({
+    textAlign: align,
+    fg: varient,
+    decorations,
+    className,
+  })
 
   const BaseHeader = type[tag]
   return (
-    <BaseHeader
-      className={`max-w-full px-4 py-2 ${decorationClasses} ${colorScheme} ${headingSize} ${alignment} ${className ?? ""}`}
-    >
+    <BaseHeader className={`max-w-full px-4 py-2 ${headingSize} ${cx}`}>
       {children}
     </BaseHeader>
   )

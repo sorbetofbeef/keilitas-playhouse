@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { Suspense, useState } from "react"
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from "@tanstack/react-query"
 import { ProfileImage } from "./-components/ProfileImage"
 import { UpdateUserModal } from "./-components/UpdateUserModal"
 import type { ChangeEvent } from "react"
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/profile/")({
 function RouteComponent() {
   const { openModal, closeModal, isOpen } = useModal()
   const { data: user } = useSuspenseQuery(authQueryOpts())
-  const { error, status, updateFn: action } = useMutateUser()
+  const { status, updateFn: action } = useMutateUser()
   const [filename, setFilename] = useState<string>(user.avatar_config.filename)
   const fileOpts: FileInputOptions = {
     key: 0,
@@ -75,7 +75,7 @@ function RouteComponent() {
     >
       <Box
         flow='col'
-        spacing={8}
+        spacing={{ gapX: 8, gapY: 8 }}
         className='pt-20'
       >
         <Suspense
@@ -99,13 +99,12 @@ function RouteComponent() {
           />
           {status === "pending" ?
             <p>Updating...</p>
-          : user.avatar_config.varients ?
-            <>
+          : <>
               <ProfileImage config={user.avatar_config.varients.thumbnail} />
               <Text>{user.email}</Text>
               <Text>{user.about_me}</Text>
             </>
-          : null}
+          }
         </Suspense>
         <ButtonGroup>
           <TextButton onClick={openModal}>Edit Profile</TextButton>

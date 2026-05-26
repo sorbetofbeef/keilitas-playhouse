@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query"
 import { deleteFn, postFn, putFn } from "../util/api"
+import type { QueryClient } from "@tanstack/react-query"
 import type {
   DeleteVideoResponse,
   UpdateVideoResponse,
@@ -12,8 +13,11 @@ import { ContentType } from "@/core/types"
 import { useVidProcessorStream } from "@/hooks/ws/useVidProcessorStream"
 import { ServerEvents } from "@/types/contracts"
 
-export default function useMutateVideo(userID: string) {
-  const { sendMessage } = useVidProcessorStream({ userID })
+export default function useMutateVideo(
+  userID: string,
+  queryClient: QueryClient,
+) {
+  const { sendMessage } = useVidProcessorStream({ userID, queryClient })
   const mutationKey: ReadonlyArray<string> = ["private", "videos"]
 
   const {

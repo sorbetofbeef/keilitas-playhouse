@@ -42,7 +42,8 @@ export type Position =
   | { [PositionNames.STICKY]: PositionOpts }
   | { [PositionNames.RELATIVE]: PositionOpts }
 
-export type BaseVarients = "primary" | "secondary" | "outline"
+export type BaseVarients = "primary" | "secondary" | "brand"
+export type OutlineVarient = "outline"
 export type ExtendedVarients = "success" | "error"
 export type GhostVarient = "transparent"
 export type OverlayVarient = "overlay"
@@ -88,7 +89,19 @@ export type BorderSizes = 1 | 2 | 4
 
 export type Elevations = 6 | 4 | 2 | "inset" | "flat"
 
-export type Spacing = 0 | 2 | 4 | 6 | 8 | 10
+export type SpacingValue = 0 | 2 | 4 | 6 | 8 | 10 | "auto"
+export type SpacingName =
+  | "pX"
+  | "pY"
+  | "mX"
+  | "mY"
+  | "gapX"
+  | "gapY"
+  | "insetX"
+  | "insetY"
+
+export type Spacing = Record<SpacingName, SpacingValue | undefined>
+
 export type Shapes = "rounded" | "circle" | "square" | "none"
 export type TextDecorations =
   | "it"
@@ -99,15 +112,20 @@ export type TextDecorations =
   | "eb"
   | "bd"
   | "sb"
+
 export type Flow = "col" | "row"
 export type VerticalAlignments = "top" | "middle" | "bottom"
 
-export type Sizes = "xl" | "lg" | "md" | "sm" | "xs"
-export type ImageSizes = Sizes | "thumbnail"
+export type BaseSizes = "lg" | "md" | "sm"
+export type Sizes = "xl" | BaseSizes | "xs"
+export type ThumbnailSize = "thumbnail"
+export type ImageSizes = Sizes | ThumbnailSize
 export type VideoSizes = "main" | "high" | "low"
 export type TextSizes = "3xl" | "2xl" | Sizes | "2xs"
 
+export type HeadingTags = "h1" | "h2" | "h3" | "h4"
 export type TextVarients = BaseVarients | OverlayVarient | ExtendedVarients
+
 export type Icons =
   | "delete"
   | "edit"
@@ -148,35 +166,35 @@ export type GridDimensions =
   | [GridChildSizes, GridChildSizes, GridChildSizes]
   | [GridChildSizes, GridChildSizes, GridChildSizes, GridChildSizes]
 export type ZIndex =
-  | "100"
-  | "200"
-  | "300"
-  | "400"
-  | "500"
-  | "600"
-  | "700"
-  | "800"
-  | "900"
-  | "1100"
-  | "1200"
-  | "1300"
-  | "1400"
-  | "1500"
-  | "1600"
-  | "1700"
-  | "1800"
-  | "1900"
-  | "2000"
-  | "2100"
-  | "2200"
-  | "2300"
-  | "2400"
-  | "2500"
-  | "2600"
-  | "2700"
-  | "2800"
-  | "2900"
-  | "3000"
+  | "z-100"
+  | "z-200"
+  | "z-300"
+  | "z-400"
+  | "z-500"
+  | "z-600"
+  | "z-700"
+  | "z-800"
+  | "z-900"
+  | "z-1100"
+  | "z-1200"
+  | "z-1300"
+  | "z-1400"
+  | "z-1500"
+  | "z-1600"
+  | "z-1700"
+  | "z-1800"
+  | "z-1900"
+  | "z-2000"
+  | "z-2100"
+  | "z-2200"
+  | "z-2300"
+  | "z-2400"
+  | "z-2500"
+  | "z-2600"
+  | "z-2700"
+  | "z-2800"
+  | "z-2900"
+  | "z-3000"
 
 export enum ImageAnchor {
   CENTER = "CENTER",
@@ -199,7 +217,7 @@ export enum ContentType {
 }
 
 interface BaseProps {
-  sx: CSSProperties
+  styles: CSSProperties
   children: ReactNode
   className: string
   container?: string
@@ -222,9 +240,10 @@ export interface BaseComponentProps extends BaseProps {
 export interface BaseContainerProps extends BaseProps {
   align: Align
   justify: Justify
-  position: { [k: string]: PositionOpts | undefined }
+  position: Positions
+  placement: PositionOpts
   flow: Flow
-  spacing: Spacing
+  spacing: Partial<Spacing>
 }
 
 export interface QueryProps {
@@ -249,16 +268,21 @@ export interface GridProps extends BaseContainerProps {
 // children: ReactNode
 // className: string
 export interface BaseTypographyProps extends BaseProps {
-  varient: ExtendedVarients | BaseVarients | GhostVarient | OverlayVarient
+  varient:
+    | ExtendedVarients
+    | BaseVarients
+    | GhostVarient
+    | OverlayVarient
+    | OutlineVarient
   align: Align
   size: TextSizes
-  decoration: Array<TextDecorations>
+  decorations: Array<TextDecorations>
 }
 
 export interface BaseButtonProps {
   sx: CSSProperties
   className: string
-  size: TextSizes
+  size: BaseSizes
   spacing: Spacing
   type: ButtonType
   varient: BaseVarients | ExtendedVarients | GhostVarient

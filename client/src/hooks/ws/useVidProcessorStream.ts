@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from "react"
-import type { ClientWsMessage, ServerEvents } from "@/types/contracts"
-import { BackendEndpoints } from "@/types/contracts"
+import type { ClientWsMessage, ServerWsMessage } from "@/types/contracts"
+import type { QueryClient } from "@tanstack/react-query"
+import {
+  BackendEndpoints,
+  ServerEvents,
+  isValidUserEvent,
+  isValidWsMessage,
+} from "@/types/contracts"
 
 interface useVidProcessorStreamProps {
   userID?: string
+  queryClient: QueryClient
 }
 
 export const useVidProcessorStream = ({
   userID,
+  queryClient,
 }: useVidProcessorStreamProps) => {
   const [processorStatus, setProcessorStatus] = useState<ServerEvents | null>(
     null,
@@ -28,7 +36,32 @@ export const useVidProcessorStream = ({
 
       ws.onopen = () => {}
 
-      ws.onmessage = () => {}
+      ws.onmessage = (event) => {
+        const message = JSON.parse(event.data) as ServerWsMessage | undefined
+
+        if (!message || !isValidWsMessage(message)) {
+          setError(
+            `Unknown message type "${message}", allowed types are: ${Object.values(ServerEvents).join(", ")}`,
+          )
+          return
+        }
+        if (isValidUserEvent(message.type)) {
+          setProcessorStatus(message.type)
+          if (
+            message.type === ServerEvents.VideoEventUpdated
+            || message.type === ServerEvents.VideoEventCreated
+          ) {
+            console.log("ImageEventUpdated: ", message.type)
+            queryClient.invalidateQueries({
+              queryKey: ["public", "private", "videos"],
+            })
+          }
+        } else {
+          setError(
+            `Unknown message type "${message.type}", allowed types are: ${Object.values(ServerEvents).join(", ")}`,
+          )
+        }
+      }
 
       ws.onclose = (event) => {
         if (event.code === 1008 || event.code === 1003) {

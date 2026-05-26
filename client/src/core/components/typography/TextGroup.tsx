@@ -1,9 +1,8 @@
-import type { Component } from "react"
-import type { BaseContainerProps } from "../../types"
 import { Heading } from "./Heading"
-import type { HeadingProps } from "./Heading.types"
 import { SubHeading } from "./SubHeading"
 import { Text } from "./Text"
+import type { BaseContainerProps } from "../../types"
+import type { HeadingProps } from "./Heading.types"
 import type { TextProps } from "./Text.types"
 
 export enum TextTypes {

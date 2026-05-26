@@ -1,0 +1,8 @@
+{
+  "venvPath": ".",
+  "venv": ".",
+  "extraPaths": [
+    "/usr/lib/kitty",
+    "/usr/lib/python3/dist-packages/kitty"
+  ]
+}

@@ -1,6 +1,6 @@
 import type { ChangeEvent, MouseEvent, RefObject, SubmitEvent } from "react"
-import type { ImageDetail } from "@/models/image"
 import type { BaseInputConfig, Icons } from "../../../types"
+import type { VariantDetail } from "@/models/processor"
 
 interface NavRoute {
   to: string
@@ -10,7 +10,7 @@ interface NavRoute {
 }
 
 interface NavLogo {
-  config: ImageDetail
+  config: VariantDetail
   to: string
 }
 

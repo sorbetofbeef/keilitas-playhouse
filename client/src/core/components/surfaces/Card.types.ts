@@ -1,5 +1,5 @@
-import type { ImageDetail } from "@/models/image"
 import type { BaseComponentProps } from "../../types"
+import type { VariantDetail } from "@/models/processor"
 
 // BaseComponentProps
 // sx: CSSProperties
@@ -17,7 +17,7 @@ interface BaseCardProps extends BaseComponentProps {
 }
 
 interface CardProps extends BaseCardProps {
-  content: Partial<ImageContent>
+  content: Partial<CardContent>
   local?: boolean
 }
 
@@ -29,10 +29,10 @@ interface HoverableCardProps extends Omit<BaseCardProps, "isLink" | "to"> {
   transition?: HoverTransition
 }
 
-interface ImageContent {
+interface CardContent {
   title: string
   subTitle: string
-  contentConfig: ImageDetail
+  contentConfig: VariantDetail
 }
 
 export type { BaseCardProps, CardProps, HoverableCardProps, HoverTransition }
