@@ -1,14 +1,11 @@
 import { useMutation } from "@tanstack/react-query"
 import { redirect, useNavigate } from "@tanstack/react-router"
-import { postFn } from "../util/api"
-import { loginUser, registerUser } from "./auth.functions"
-import { userDeauthentication } from "./auth.server"
+import { loginUser, logoutUser, registerUser } from "./auth.functions"
 import type { APIError } from "@/lib/errors/server-errors"
 import type { AuthModel } from "@/models/auth"
-import { setSessionUser } from "@/lib/session/session"
+import { setAuthToken } from "@/lib/session/session.functions"
 
 export default function useAuthService() {
-  const logoutKey: ReadonlyArray<string> = ["public", "logout"]
   const loginNav = useNavigate({ from: "/auth/login" })
 
   const {
@@ -16,8 +13,9 @@ export default function useAuthService() {
     error: registerErr,
     mutate: registerFn,
   } = useMutation<AuthModel, APIError, { data: FormData }>({
-    onSuccess: () => {
-      throw redirect({ to: "/content/images" })
+    onSuccess: async (data) => {
+      await setAuthToken({ data })
+      throw redirect({ to: "/content/videos", reloadDocument: true })
     },
     onError: (err) => {
       console.error(err)
@@ -33,8 +31,8 @@ export default function useAuthService() {
     mutate: loginFn,
   } = useMutation<AuthModel, APIError, { data: FormData }>({
     onSuccess: async (data) => {
-      await setSessionUser({ data })
-      await loginNav({ to: "/content/images", reloadDocument: true })
+      await setAuthToken({ data })
+      await loginNav({ to: "/content/videos", reloadDocument: true })
     },
     onError: (err) => {
       console.error(err)
@@ -56,8 +54,7 @@ export default function useAuthService() {
       // handleServiceError(err)
       return err
     },
-    mutationKey: logoutKey,
-    mutationFn: userDeauthentication,
+    mutationFn: logoutUser,
   })
 
   return {

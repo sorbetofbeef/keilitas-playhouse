@@ -1,13 +1,23 @@
 import { createServerFn } from "@tanstack/react-start"
-import { getRequestHeaders } from "@tanstack/react-start/server"
-import { createVideo, fetchVideo, fetchVideos } from "./video.server"
-import type { UploadVideoRequestPayload } from "./types"
+import {
+  createVideo,
+  deleteVideo,
+  fetchAuthUserVideos,
+  fetchVideo,
+  fetchVideos,
+  updateVideo,
+} from "./video.server"
+import type {
+  DeleteVideoRequestPayload,
+  UpdateVideoRequestPayload,
+  UploadVideoRequestPayload,
+} from "./types"
 import { APIError } from "@/lib/errors/server-errors"
-import { createAuthMW } from "@/lib/session/session"
+import { authorizationMW } from "@/lib/session/session.middleware"
 
 export const fetchAllVideosRequest = createServerFn({ method: "GET" }).handler(
   async () => {
-    const res = await fetchVideos({ withCredentials: true })
+    const res = await fetchVideos()
     if (!res.ok) {
       throw new APIError(res.data)
     }
@@ -16,46 +26,72 @@ export const fetchAllVideosRequest = createServerFn({ method: "GET" }).handler(
 )
 
 export const fetchAllUserVideosRequest = createServerFn({ method: "GET" })
-  .middleware([createAuthMW()])
-  .handler(async () => {
-    const headers = getRequestHeaders()
-    const res = await fetchVideos({ withCredentials: false, headers })
+  .middleware([authorizationMW])
+  .handler(async ({ context: { auth } }) => {
+    const res = await fetchAuthUserVideos(auth, { withCredentials: true })
     if (!res.ok) {
       throw new APIError(res.data)
     }
     return res.data
   })
 
-export const fetchVideoByIDRequest = createServerFn({ method: "GET" }).handler(
-  async () => {
-    const res = await fetchVideo({ withCredentials: false })
+export const fetchVideoByIDRequest = createServerFn({ method: "GET" })
+  .inputValidator((data: { id: string }) => data)
+  .handler(async ({ data }) => {
+    const res = await fetchVideo({
+      pathValues: [data.id],
+    })
     if (!res.ok) {
       throw new APIError(res.data)
     }
     return res.data
-  },
-)
+  })
 
 export const uploadVideoRequest = createServerFn({ method: "POST" })
   .inputValidator((formData: FormData) => {
     return Object.fromEntries(formData) as UploadVideoRequestPayload
   })
-  .middleware([createAuthMW()])
-  .handler(async ({ data }) => {
-    const headers = getRequestHeaders()
-    const res = await createVideo(data, { headers, withCredentials: true })
+  .middleware([authorizationMW])
+  .handler(async ({ data, context: { auth } }) => {
+    const res = await createVideo(data, auth, {
+      withCredentials: true,
+    })
     if (!res.ok) {
       throw new APIError(res.data)
     }
     return res.data
   })
 
-export const UpdateVideoRequest = createServerFn({
+export const updateVideoRequest = createServerFn({
   method: "POST",
 })
-  .inputValidator(
-    (formData: FormData) =>
-      Object.fromEntries(formData) as UploadVideoRequestPayload,
-  )
-  .middleware([createAuthMW()])
-  .handler(async ({}) => {})
+  .inputValidator((formData: FormData) => {
+    const payload = Object.fromEntries(formData) as UpdateVideoRequestPayload
+    return payload
+  })
+  .middleware([authorizationMW])
+  .handler(async ({ data, context: { auth } }) => {
+    const res = await updateVideo(data, auth, {
+      withCredentials: true,
+    })
+    if (!res.ok) {
+      throw new APIError(res.data)
+    }
+    return res.data
+  })
+
+export const deleteVideoRequest = createServerFn({
+  method: "POST",
+})
+  .inputValidator((formData: FormData) => {
+    const payload = Object.fromEntries(formData) as DeleteVideoRequestPayload
+    return payload
+  })
+  .middleware([authorizationMW])
+  .handler(async ({ data, context: { auth } }) => {
+    const res = await deleteVideo(data, auth, { withCredentials: true })
+    if (!res.ok) {
+      throw new APIError(res.data)
+    }
+    return res.data
+  })

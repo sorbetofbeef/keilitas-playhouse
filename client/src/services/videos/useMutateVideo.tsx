@@ -1,5 +1,10 @@
 import { useMutation } from "@tanstack/react-query"
 import { deleteFn, postFn, putFn } from "../util/api"
+import {
+  deleteVideoRequest,
+  updateVideoRequest,
+  uploadVideoRequest,
+} from "./videos.functions"
 import type { QueryClient } from "@tanstack/react-query"
 import type {
   DeleteVideoResponse,
@@ -18,7 +23,6 @@ export default function useMutateVideo(
   queryClient: QueryClient,
 ) {
   const { sendMessage } = useVidProcessorStream({ userID, queryClient })
-  const mutationKey: ReadonlyArray<string> = ["private", "videos"]
 
   const {
     mutate: updateVideoFn,
@@ -40,8 +44,7 @@ export default function useMutateVideo(
         queryKey: ["private", "public", "videos"],
       })
     },
-    mutationKey,
-    mutationFn: ({ data }) => putFn<UpdateVideoResponse>({ mutationKey, data }),
+    mutationFn: updateVideoRequest,
   })
 
   const {
@@ -59,9 +62,7 @@ export default function useMutateVideo(
         queryKey: ["public", "private", "videos"],
       })
     },
-    mutationKey,
-    mutationFn: ({ data }) =>
-      deleteFn<DeleteVideoResponse>({ mutationKey, data }),
+    mutationFn: deleteVideoRequest,
   })
 
   const {
@@ -114,9 +115,7 @@ export default function useMutateVideo(
       console.error(err)
       return err
     },
-    mutationKey,
-    mutationFn: ({ data }) =>
-      postFn<UploadVideoResponse>({ mutationKey, data }),
+    mutationFn: uploadVideoRequest,
   })
 
   return {

@@ -1,4 +1,4 @@
-import type { VideoConfig } from "@/models/video"
+import type { Details } from "@/models/processor"
 
 interface UploadVideoResponse {
   [k: string]: string | Date
@@ -27,9 +27,9 @@ interface DeleteVideoResponse {
 }
 
 interface UpdateVideoResponse {
-  [k: string]: string | VideoConfig
+  [k: string]: string | Details
   id: string
-  config: VideoConfig
+  config: Details
 }
 
 interface UpdateVideoRequestPayload {

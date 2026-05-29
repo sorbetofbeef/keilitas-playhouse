@@ -1,4 +1,3 @@
-import { motion } from "motion/react"
 import type { BaseContainerProps } from "../../types"
 import { setProps } from "@/core/lib/theme/theme"
 
@@ -22,12 +21,11 @@ export const Box = ({
     className,
   })
   return (
-    <motion.div
-      layout
+    <div
       style={{ ...sx }}
       className={`w-full flex flex-col flex-12 justify-start items-center ${cx}`}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

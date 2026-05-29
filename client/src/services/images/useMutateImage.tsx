@@ -1,5 +1,10 @@
 import { useMutation } from "@tanstack/react-query"
-import { deleteFn, postFn, putFn } from "../util/api"
+import {
+  createImageRequest,
+  deleteImageRequest,
+  updateImageRequest,
+} from "./image.functions"
+import type { QueryClient } from "@tanstack/react-query"
 import type {
   DeleteImageResponse,
   UpdateImageResponse,
@@ -12,9 +17,11 @@ import { ContentType, ImageAnchor } from "@/core/types"
 import { useImgProcessorStream } from "@/hooks/ws/useProcessorStream"
 import { ServerEvents } from "@/types/contracts"
 
-export default function useMutateImage(userID: string) {
-  const { sendMessage } = useImgProcessorStream({ userID })
-  const mutationKey: ReadonlyArray<string> = ["private", "images"]
+export default function useMutateImage(
+  userID: string,
+  queryClient: QueryClient,
+) {
+  const { sendMessage } = useImgProcessorStream({ userID, queryClient })
 
   const {
     mutate: updateImageFn,
@@ -36,8 +43,7 @@ export default function useMutateImage(userID: string) {
         queryKey: ["private", "public", "images"],
       })
     },
-    mutationKey,
-    mutationFn: ({ data }) => putFn<UpdateImageResponse>({ mutationKey, data }),
+    mutationFn: updateImageRequest,
   })
 
   const {
@@ -55,9 +61,7 @@ export default function useMutateImage(userID: string) {
         queryKey: ["public", "private", "images"],
       })
     },
-    mutationKey,
-    mutationFn: ({ data }) =>
-      deleteFn<DeleteImageResponse>({ mutationKey, data }),
+    mutationFn: deleteImageRequest,
   })
 
   const {
@@ -108,9 +112,7 @@ export default function useMutateImage(userID: string) {
       console.error(err)
       return err
     },
-    mutationKey,
-    mutationFn: ({ data }) =>
-      postFn<UploadImageResponse>({ mutationKey, data }),
+    mutationFn: createImageRequest,
   })
 
   return {

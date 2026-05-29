@@ -1,24 +1,26 @@
 import { queryOptions } from "@tanstack/react-query"
-import { getFn } from "../util/api"
 import {
   fetchAllUserVideosRequest,
   fetchAllVideosRequest,
+  fetchVideoByIDRequest,
 } from "./videos.functions"
 import type { VideoModel } from "@/models/video"
 import type { FetchVideoRequest } from "./types"
 import type { APIError } from "@/lib/errors/server-errors"
+import { getVideos } from "@/routes/content/-rsc/getVideos"
 
 function userVideosQueryOpts() {
-  return queryOptions<Array<VideoModel>, APIError>({
+  return queryOptions({
     queryKey: ["private", "videos"],
-    queryFn: fetchAllUserVideosRequest,
+    structuralSharing: false,
+    queryFn: () => getVideos(),
   })
 }
 
 function videoQueryOpts({ id }: FetchVideoRequest) {
   return queryOptions<VideoModel, APIError>({
     queryKey: ["public", "videos", id],
-    queryFn: async ({ queryKey }) => await getFn<VideoModel>({ queryKey }),
+    queryFn: () => fetchVideoByIDRequest({ data: { id } }),
   })
 }
 

@@ -2,8 +2,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { DimBackground } from "./DimBackdrop"
 import { ModalWrapper } from "./ModalWrapper"
 import type { ModalProps } from "./Modal.types"
-import { setTransition } from "@/core/lib/theme/theme"
-import { setProps } from "@/core/lib/theme/theme"
+import { setProps, setTransition } from "@/core/lib/theme/theme"
 
 export function Modal({
   children,

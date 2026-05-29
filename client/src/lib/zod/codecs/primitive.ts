@@ -98,7 +98,15 @@ const uriComponent = z.codec(z.string(), z.string(), {
   encode: (decodedString) => encodeURIComponent(decodedString),
 })
 
+const base64ToString = z.codec(z.base64url(), z.string(), {
+  // decode: Base64 string -> UTF-8 string
+  decode: (b64) => Buffer.from(b64, "base64").toString("utf-8"),
+  // encode: UTF-8 string -> Base64 string
+  encode: (str) => Buffer.from(str, "utf-8").toString("base64"),
+})
+
 export {
+  base64ToString,
   base64ToBytes,
   base64urlToBytes,
   bytesToUtf8,

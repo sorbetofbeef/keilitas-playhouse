@@ -1,16 +1,16 @@
-import { Outlet, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useEffect, useRef } from 'react'
-import { Box } from '@/core/components/containers/Box'
-import { Container } from '@/core/components/containers/Container'
-import { TabComponent } from '@/core/components/groups/TabComponent'
-import { Section } from '@/core/components/surfaces/Section'
+import { Outlet, createFileRoute, useNavigate } from "@tanstack/react-router"
+import { useEffect, useRef } from "react"
+import { Box } from "@/core/components/containers/Box"
+import { Container } from "@/core/components/containers/Container"
+import { TabComponent } from "@/core/components/groups/TabComponent"
+import { Section } from "@/core/components/surfaces/Section"
 
 const initialData = {
-  initialTab: 'images',
-  categories: ['images', 'videos', 'all_media'],
+  initialTab: "videos",
+  categories: ["images", "videos", "all_media"],
 }
 
-export const Route = createFileRoute('/content')({
+export const Route = createFileRoute("/content")({
   component: RouteComponent,
 })
 function RouteComponent() {
@@ -30,10 +30,10 @@ function RouteComponent() {
     <Container align='center'>
       <Section
         header={{
-          text: 'Content',
-          align: 'start',
-          size: 'md',
-          type: 'title',
+          text: "Content",
+          align: "start",
+          size: "md",
+          type: "title",
         }}
       >
         <Box flow='col'>

@@ -1,4 +1,4 @@
-import type { ImageConfig } from '@/models/image'
+import type { Details } from "@/models/processor"
 
 interface UploadImageResponse {
   [k: string]: string | Date
@@ -27,9 +27,9 @@ interface DeleteImageResponse {
 }
 
 interface UpdateImageResponse {
-  [k: string]: string | ImageConfig
+  [k: string]: string | Details
   id: string
-  config: ImageConfig
+  config: Details
 }
 
 interface UpdateImageRequestPayload {

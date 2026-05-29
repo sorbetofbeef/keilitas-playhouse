@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Suspense, useState } from "react"
 import { useSuspenseQuery } from "@tanstack/react-query"
-import UserMedia from "./-components/UserMedia"
+import EditMedia from "./-components/EditMedia"
 import type { ChangeEvent } from "react"
 import type { BaseInputConfig, FileInputOptions } from "@/core/types"
 import { TextIconButton } from "@/core/components/buttons/Button"
@@ -16,7 +16,7 @@ import { PaperModal } from "@/core/components/modals/PaperModal"
 import { validateImage } from "@/lib/zod/validations/media"
 import useMutateImage from "@/services/images/useMutateImage"
 import { Text } from "@/core/components/typography/Text"
-import { getAuthSession } from "@/lib/session/session"
+import { getUnsafeAuthUser } from "@/lib/session/session.functions"
 import { userImagesQueryOpts } from "@/services/images/imageQueries"
 
 const fileOpts: FileInputOptions = {
@@ -43,7 +43,7 @@ const configs: Array<BaseInputConfig> = [
 
 export const Route = createFileRoute("/content/images")({
   beforeLoad: async () => {
-    const auth = await getAuthSession()
+    const auth = await getUnsafeAuthUser()
     if (!auth) {
       throw redirect({ to: "/auth/login" })
     }
@@ -75,7 +75,7 @@ function RouteComponent() {
     uploadImage,
     deleteImage,
     updateImage,
-  } = useMutateImage(auth.user_id)
+  } = useMutateImage(auth.user_id, ctx.queryClient)
   const { uploadFn, status: uploadStatus, vars } = uploadImage
   const { updateFn, status: updateStatus } = updateImage
   const { deleteFn, status: deleteStatus } = deleteImage
@@ -154,7 +154,7 @@ function RouteComponent() {
           >
             {images.length > 0 ?
               images.map((image) => (
-                <UserMedia
+                <EditMedia
                   key={image.id}
                   portrait={image.details.is_portrait}
                   media={image}

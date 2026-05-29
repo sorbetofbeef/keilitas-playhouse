@@ -70,14 +70,14 @@ func (req *UpdateImageRequest) ToProto() *pbi.UpdateImageRequest {
 	}
 }
 
-// OwnerIDImageRequest
+// ToProto - OwnerIDImageRequest
 func (req *OwnerIDImagesRequest) ToProto() *pbi.OwnerIDRequest {
 	return &pbi.OwnerIDRequest{
 		OwnerId: req.OwnerID,
 	}
 }
 
-// NewImageRequest
+// ToProto - NewImageRequest
 func (req *NewImageRequest) ToProto() *pbi.CreateImageRequest {
 	return &pbi.CreateImageRequest{
 		OwnerId:     req.OwnerID,
@@ -90,7 +90,7 @@ func (req *NewImageRequest) ToProto() *pbi.CreateImageRequest {
 	}
 }
 
-// DeleteImageRequest
+// ToProto - DeleteImageRequest
 func (req *DeleteImageRequest) ToProto() *pbi.DeleteImageRequest {
 	return &pbi.DeleteImageRequest{
 		Id: req.ID,

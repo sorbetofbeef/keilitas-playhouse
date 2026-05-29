@@ -22,11 +22,12 @@ type RegisterRequest struct {
 }
 
 type RenewTokenRequest struct {
-	RefreshToken   string        `json:"refresh_token"`
-	RefreshExpirey time.Duration `json:"refresh_expirey"`
+	RefreshToken string `json:"refresh_token"`
+	// RefreshExpirey time.Duration `json:"refresh_expirey"`
 }
 
 // RESPONSES FROM SERVER
+
 type LoginResponse struct {
 	UserID         string    `json:"user_id"`
 	Username       string    `json:"username"`
@@ -38,7 +39,7 @@ type LoginResponse struct {
 	RefreshExpirey time.Time `json:"refresh_expirey"`
 }
 
-// LoginRequest
+// ToProto - LoginRequest
 func (req *LoginRequest) ToProto() *pba.LoginRequest {
 	return &pba.LoginRequest{
 		Email:    req.Email,
@@ -46,7 +47,7 @@ func (req *LoginRequest) ToProto() *pba.LoginRequest {
 	}
 }
 
-// RegisterRequest
+// ToProto - RegisterRequest
 func (r *RegisterRequest) ToProto() *pba.RegisterRequest {
 	return &pba.RegisterRequest{
 		Username: r.Username,
@@ -56,7 +57,7 @@ func (r *RegisterRequest) ToProto() *pba.RegisterRequest {
 	}
 }
 
-// RenewTokenRequest
+// ToProto - RenewTokenRequest
 func (ren *RenewTokenRequest) ToProto() *pba.RenewRequest {
 	return &pba.RenewRequest{
 		RefreshToken: ren.RefreshToken,

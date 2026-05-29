@@ -1,6 +1,7 @@
-import type { ResponseError } from '@/types/contracts'
+import type { ResponseError } from "@/types/contracts"
 
 class APIError extends Error {
+  data: string
   status: number
   statusText: string
 
@@ -15,6 +16,7 @@ class APIError extends Error {
   }) {
     const message = data
     super(message)
+    this.data = message
     this.status = status
     this.statusText = statusText
   }

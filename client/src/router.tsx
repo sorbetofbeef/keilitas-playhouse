@@ -4,7 +4,7 @@ import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query
 import { routeTree } from "./routeTree.gen"
 import { NotFound } from "./core/components/errors/NotFoundError"
 import { DefaultCatchBoundary } from "./core/components/errors/DefaultCatchComponent"
-import { getAuthSession } from "./lib/session/session"
+import { getUnsafeAuthUser } from "./lib/session/session.functions"
 
 // Create a new router instance
 export const getRouter = async () => {
@@ -16,7 +16,7 @@ export const getRouter = async () => {
     },
   })
 
-  const auth = await getAuthSession()
+  const auth = await getUnsafeAuthUser()
 
   const router = createRouter({
     context: {

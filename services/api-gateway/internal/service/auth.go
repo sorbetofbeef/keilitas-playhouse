@@ -229,7 +229,6 @@ func (h *authService) RenewAccessToken(w http.ResponseWriter, r *http.Request) {
 	cookie, err := r.Cookie("refresh_token")
 	if err == nil {
 		httpReq.RefreshToken = cookie.Value
-		httpReq.RefreshExpirey = time.Duration(cookie.MaxAge)
 	} else {
 		// Fall back to request body
 		if err := json.NewDecoder(r.Body).Decode(&httpReq); err != nil {
@@ -242,6 +241,7 @@ func (h *authService) RenewAccessToken(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		}()
+
 	}
 
 	if httpReq.RefreshToken == "" {

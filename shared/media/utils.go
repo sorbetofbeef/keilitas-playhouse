@@ -1,3 +1,4 @@
+// Package media
 package media
 
 func (i *ImageDetail) GetDetails() *Details {

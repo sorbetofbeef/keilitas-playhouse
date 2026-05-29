@@ -22,9 +22,7 @@ export const Player = ({ src }: { src: string }) => {
     }
 
     return () => {
-      if (hls) {
-        hls.destroy()
-      }
+      hls.destroy()
     }
   }, [src])
 

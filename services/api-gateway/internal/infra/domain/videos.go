@@ -71,14 +71,14 @@ func (req *UpdateVideoRequest) ToProto() *pbv.UpdateVideoRequest {
 	}
 }
 
-// OwnerIDVideoRequest
+// ToProto - OwnerIDVideoRequest
 func (req *OwnerIDVideosRequest) ToProto() *pbv.OwnerIDRequest {
 	return &pbv.OwnerIDRequest{
 		OwnerId: req.OwnerID,
 	}
 }
 
-// NewVideoRequest
+// ToProto - NewVideoRequest
 func (req *NewVideoRequest) ToProto() *pbv.CreateVideoRequest {
 	return &pbv.CreateVideoRequest{
 		OwnerId:     req.OwnerID,

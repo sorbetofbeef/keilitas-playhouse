@@ -1,18 +1,19 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
-import { Suspense } from "react"
+import { CompositeComponent } from "@tanstack/react-start/rsc"
 import { useSuspenseQuery } from "@tanstack/react-query"
-import UserMedia from "./-components/UserMedia"
-import { UploadVideoWrapper } from "./-components/UploadVideoWrapper"
-import { Spinner } from "@/core/components/loading/Spinner"
+import { getVideos } from "./-rsc/getVideos"
+import { MediaCard } from "./-components/MediaCard"
+import { UploadMedia } from "./-components/UploadMedia"
 import useMutateVideo from "@/services/videos/useMutateVideo"
 import { Text } from "@/core/components/typography/Text"
-import { getAuthSession } from "@/lib/session/session"
-import { userVideosQueryOpts } from "@/services/videos/videoQueries"
+import { getUnsafeAuthUser } from "@/lib/session/session.functions"
+import { IconButton, TextIconButton } from "@/core/components/buttons/Button"
 import { Box } from "@/core/components/containers/Box"
+import { userVideosQueryOpts } from "@/services/videos/videoQueries"
 
 export const Route = createFileRoute("/content/videos")({
   beforeLoad: async () => {
-    const auth = await getAuthSession()
+    const auth = await getUnsafeAuthUser()
     if (!auth) {
       throw redirect({ to: "/auth/login" })
     }
@@ -26,29 +27,35 @@ export const Route = createFileRoute("/content/videos")({
 
 function RouteComponent() {
   const ctx = Route.useRouteContext()
-  const { auth } = ctx
+  const { auth, queryClient } = ctx
 
-  const { data: videos, error: queryError } = useSuspenseQuery(
-    userVideosQueryOpts(),
-  )
+  const { data } = useSuspenseQuery(userVideosQueryOpts())
+
+  const handleRefresh = () => {
+    queryClient.refetchQueries({ queryKey: ["private", "videos"] })
+  }
+
+  // const { data: videos, error: queryError } = useSuspenseQuery(
+  //   userVideosQueryOpts(),
+  // )
 
   const {
     error: mutateError,
     uploadVideo,
     deleteVideo,
     updateVideo,
-  } = useMutateVideo(auth.user_id)
+  } = useMutateVideo(auth.user_id, ctx.queryClient)
   const { uploadFn, status: uploadStatus, vars } = uploadVideo
-  const { updateFn, status: updateStatus } = updateVideo
-  const { deleteFn, status: deleteStatus } = deleteVideo
+  // const { updateFn, status: updateStatus } = updateVideo
+  // const { deleteFn, status: deleteStatus } = deleteVideo
 
-  if (queryError) {
-    return (
-      <div>
-        Error {queryError.status}: {mutateError?.message}
-      </div>
-    )
-  }
+  // if (queryError) {
+  //   return (
+  //     <div>
+  //       Error {queryError.status}: {mutateError?.message}
+  //     </div>
+  //   )
+  // }
 
   if (mutateError && uploadStatus === "error") {
     return (
@@ -61,39 +68,41 @@ function RouteComponent() {
   }
 
   return (
-    <UploadVideoWrapper
-      uploadStatus={uploadStatus}
-      uploadFn={uploadFn}
-    >
-      <Suspense
-        fallback={
-          <Box
-            flow='col'
-            justify='center'
-            align='center'
-          >
-            <Spinner size='3xl' />
-          </Box>
-        }
+    <>
+      <CompositeComponent
+        src={data}
+        renderVideo={({ video }) => (
+          <MediaCard
+            key={video.id}
+            media={{
+              id: video.id,
+              title: video.title,
+              description: video.description,
+            }}
+            config={video.preview.varient.thumbnail}
+          ></MediaCard>
+        )}
+      />
+      <Box
+        justify='center'
+        align='center'
+        flow='col'
       >
-        {videos.length > 0 ?
-          videos.map((video) => (
-            <UserMedia
-              key={video.id}
-              media={video}
-              error={mutateError}
-              status={{ update: updateStatus, delete: deleteStatus }}
-              portrait={video.previews[0].is_portrait}
-              handleUpdate={updateFn}
-              handleDelete={deleteFn}
-              config={video.previews[0].varients["thumbnail"]}
-            />
-          ))
-        : null}
-        {vars && uploadStatus === "success" ?
-          <Spinner />
-        : null}
-      </Suspense>
-    </UploadVideoWrapper>
+        <UploadMedia
+          status={uploadStatus}
+          handleUpload={uploadFn}
+        >
+          {(openModal) => (
+            <TextIconButton
+              icon='upload'
+              varient='primary'
+              onClick={() => openModal()}
+            >
+              Add Content
+            </TextIconButton>
+          )}
+        </UploadMedia>
+      </Box>
+    </>
   )
 }
